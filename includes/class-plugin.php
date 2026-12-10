@@ -24,7 +24,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function boot(): void {
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		add_action( 'admin_init', array( __CLASS__, 'privacy_policy_content' ) );
 		Library::init();
 		Network::init();
@@ -38,15 +37,6 @@ final class Plugin {
 		Patterns::init();
 		Languages::init();
 		Admin::init();
-	}
-
-	/**
-	 * Loads translations.
-	 *
-	 * @return void
-	 */
-	public static function load_textdomain(): void {
-		load_plugin_textdomain( 'windrose-livery', false, dirname( plugin_basename( WINDROSE_LIVERY_FILE ) ) . '/languages' );
 	}
 
 	/**
