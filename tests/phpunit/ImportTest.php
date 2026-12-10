@@ -168,12 +168,13 @@ class ImportTest extends Livery_TestCase {
 		);
 		$this->assertSame( 'twentytwentyfive', Importer::import( $this->json_file( $tt5 ), 'tt5.json' )['theme'], 'Only Twenty Twenty-Five has accent-2.' );
 
-		$sized = $this->brand();
-		$sized['styles']['elements']['h1']['typography']['fontSize'] = 'var:preset|font-size|xx-large';
-		$this->assertSame( 'twentytwentyfive', Importer::import( $this->json_file( $sized ), 'sized.json' )['theme'], 'Only Twenty Twenty-Five has xx-large.' );
+		// Font sizes no longer tell them apart (Ipsum's 2-x-large became xx-large in 7.2 RC4); font families do.
+		$typed = $this->brand();
+		$typed['styles']['elements']['h1']['typography']['fontFamily'] = 'var:preset|font-family|fira-code';
+		$this->assertSame( 'twentytwentyfive', Importer::import( $this->json_file( $typed ), 'typed.json' )['theme'], 'Only Twenty Twenty-Five has fira-code.' );
 
-		$sized['styles']['elements']['h1']['typography']['fontSize'] = 'var(--wp--preset--font-size--2-x-large)';
-		$this->assertSame( 'ipsum', Importer::import( $this->json_file( $sized ), 'sized.json' )['theme'], 'Only Ipsum has 2-x-large.' );
+		$typed['styles']['elements']['h1']['typography']['fontFamily'] = 'var(--wp--preset--font-family--jetbrains-mono)';
+		$this->assertSame( 'ipsum', Importer::import( $this->json_file( $typed ), 'typed.json' )['theme'], 'Only Ipsum has jetbrains-mono.' );
 
 		// A tie goes to the library site's active theme.
 		$this->assertSame( 'ipsum', Importer::import( $this->json_file( $this->brand() ), 'b.json' )['theme'] );
