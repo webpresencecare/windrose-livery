@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fromStyle, toRecipe } from '../../src/mermaid/recipe.js';
+import { fromStyle, toRecipe, IPSUM_FONT_SIZES } from '../../src/mermaid/recipe.js';
 
 const styles = JSON.parse(
 	readFileSync( new URL( '../../assets/mermaid/styles.json', import.meta.url ) )
@@ -54,4 +54,13 @@ test( 'a pair without a size is sent at 100%', () => {
 	assert.equal( sent.size, 100 );
 	assert.deepEqual( sent.languages, {} );
 	assert.deepEqual( sent.text, { source: 'remote', key: 'k2', generic: 'sans-serif' } );
+} );
+
+test( 'ready styles name only Ipsum font sizes (a rename in Ipsum needs the design kit and Style Mermaid)', () => {
+	const ipsum = IPSUM_FONT_SIZES.map( ( size ) => size.slug );
+	for ( const style of styles ) {
+		for ( const size of style.settings?.typography?.fontSizes ?? [] ) {
+			assert.ok( ipsum.includes( size.slug ), `${ style.slug }: ${ size.slug }` );
+		}
+	}
 } );

@@ -76,7 +76,7 @@ export const IPSUM_FONT_SIZES = [
 	{ name: 'Medium', slug: 'medium', size: '1.125rem' },
 	{ name: 'Large', slug: 'large', size: '1.4375rem' },
 	{ name: 'X-Large', slug: 'x-large', size: '1.75rem' },
-	{ name: '2X-Large', slug: '2-x-large', size: '2.1875rem' },
+	{ name: '2X-Large', slug: 'xx-large', size: '2.1875rem' },
 ];
 
 /** Ipsum's gradients (theme.json), used when a style has none of its own. */

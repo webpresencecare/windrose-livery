@@ -350,7 +350,7 @@
 							},
 							"name": "2X-Large",
 							"size": "4rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
@@ -843,7 +843,7 @@
 							},
 							"name": "2X-Large",
 							"size": "4rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
@@ -1743,7 +1743,7 @@
 							},
 							"name": "2X-Large",
 							"size": "3rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
@@ -2696,7 +2696,7 @@
 							},
 							"name": "2X-Large",
 							"size": "3rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
@@ -4469,7 +4469,7 @@
 							},
 							"name": "2X-Large",
 							"size": "3.25rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
@@ -6724,7 +6724,7 @@
 							},
 							"name": "2X-Large",
 							"size": "3.25rem",
-							"slug": "2-x-large"
+							"slug": "xx-large"
 						}
 					]
 				},
