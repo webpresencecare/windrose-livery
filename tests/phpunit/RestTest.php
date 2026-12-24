@@ -241,4 +241,63 @@ class RestTest extends Livery_TestCase {
 		$this->assertTrue( Fonts::exists( $item['files'][0]['stored'] ) );
 		$this->assertNotEmpty( $this->site_styles( self::$ipsum_site )['settings'] ?? array(), 'The site keeps its styles.' );
 	}
+
+	public function test_a_file_too_large_to_be_a_font_is_never_read_into_memory(): void {
+		switch_to_blog( self::$ipsum_site );
+		$dir = wp_get_font_dir();
+		wp_mkdir_p( $dir['path'] );
+		$file   = $dir['path'] . '/huge.woff2';
+		$handle = fopen( $file, 'wb' );
+		fwrite( $handle, 'wOF2' );
+		ftruncate( $handle, 48 * MB_IN_BYTES );
+		fclose( $handle );
+		$this->temp[] = $file;
+		$post         = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
+		$content      = array(
+			'version'                     => 3,
+			'isGlobalStylesUserThemeJSON' => true,
+			'settings'                    => array(
+				'typography' => array(
+					'fontFamilies' => array(
+						'custom' => array(
+							array(
+								'name'       => 'Huge',
+								'slug'       => 'huge',
+								'fontFamily' => 'Huge, sans-serif',
+								'fontFace'   => array(
+									array(
+										'fontFamily' => 'Huge',
+										'fontWeight' => '400',
+										'fontStyle'  => 'normal',
+										'src'        => $dir['url'] . '/huge.woff2',
+									),
+								),
+							),
+						),
+					),
+				),
+			),
+			'styles'                      => array( 'typography' => array( 'fontFamily' => 'var:preset|font-family|huge' ) ),
+		);
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post['ID'],
+					'post_content' => wp_json_encode( $content ),
+				)
+			)
+		);
+		restore_current_blog();
+		WP_Theme_JSON_Resolver::clean_cached_data();
+
+		memory_reset_peak_usage();
+		$before  = memory_get_usage();
+		$preview = Importer::from_site( self::$ipsum_site, array( 'title' => 'Huge' ) );
+		$peak    = memory_get_peak_usage() - $before;
+
+		$this->assertIsArray( $preview );
+		$this->assertSame( 0, $preview['files'] );
+		$this->assertStringContainsString( 'huge.woff2 is larger than 10 MB', implode( "\n", $preview['notes'] ) );
+		$this->assertLessThan( 16 * MB_IN_BYTES, $peak, 'The 48 MB file was not read.' );
+	}
 }

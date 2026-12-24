@@ -5119,7 +5119,7 @@
 					{
 						"name": "Soft",
 						"slug": "soft",
-						"shadow": "0 2px 8px rgba(0, 0, 0, 0.08)"
+						"shadow": "0 2px 8px #00000014"
 					},
 					{
 						"name": "Hard",

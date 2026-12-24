@@ -532,7 +532,7 @@ final class Remote_Fonts {
 	 * @return bool
 	 */
 	private static function write( string $name, string $bytes ): bool {
-		$path = self::path( $name );
+		$path = Fonts::allowed_extension( $name ) ? self::path( $name ) : '';
 		if ( '' === $path ) {
 			return false;
 		}

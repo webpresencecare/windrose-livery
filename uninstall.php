@@ -3,7 +3,7 @@
  * Uninstall Windrose Livery: removes the stored variations (posts of type `windrose_livery` and their meta, on the
  * main site and, for sites' own styles, on each site), each site's record of the variation it uses
  * (`windrose_livery_applied`), each site's Style Mermaid switches (`windrose_livery_mermaid`), each site's light and
- * dark options (`windrose_livery_scheme`), the network switch (`windrose_livery_network`), the fonts Style Mermaid downloaded from Google Fonts or Bunny Fonts (the
+ * dark options (`windrose_livery_scheme`), the network switch (`windrose_livery_network`), the version the update steps reached and their report (`windrose_livery_version`, `windrose_livery_cleanup`), the fonts Style Mermaid downloaded from Google Fonts or Bunny Fonts (the
  * folder `uploads/windrose-livery/cache/` and the option `windrose_livery_font_cache`: variations keep their own
  * copies in the fonts folder), the installed font packs (the folder `uploads/windrose-livery/packs/` and the option
  * `windrose_livery_packs`: variations keep their own copies too) and the cached update check.
@@ -67,4 +67,6 @@ foreach ( $windrose_livery_sites as $windrose_livery_site ) {
 	}
 }//end foreach
 delete_site_option( 'windrose_livery_network' );
+delete_site_option( 'windrose_livery_version' );
+delete_site_option( 'windrose_livery_cleanup' );
 delete_site_transient( 'windrose_common_release_windrose-livery' );

@@ -4,7 +4,7 @@ Tags: style variations, block themes, site editor, fonts, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.9.9
+Stable tag: 0.9.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ WordPress finds style variations only as files in the active theme's folder: a t
 * **Apply** a variation to sites from Livery's screen, as picking it in the Site Editor does. The previous styles stay in the Site Editor, Styles, Revisions.
 * **New versions**: importing a variation with the same title for the same theme replaces it (after a tick) as a new version. Picking a variation copies it into a site's styles, so a site keeps the version it picked; Livery lists the sites on an older version and applies the new one when you ask.
 * Each variation is made for one theme and shows on that theme and its child themes (for example a variation for Ipsum also shows on a child theme of Ipsum).
-* **Style Mermaid** makes a variation for the Ipsum theme, with a live preview: start from one of 20 ready styles (or Ipsum itself); choose fonts (37 families in the plugin, pairs from the ready styles, any font installed in the site's Font Library, font pairs for Arabic, Hebrew, Devanagari, Thai, Bengali, Tamil, Gujarati, Gurmukhi, Georgian, Armenian, Ethiopic, Cyrillic and Greek); browse every preset palette, filter them by accent color, or get five moods from one accent; edit colors as in the Site Editor (palette, text, links, headings, captions, gradients, duotone), with WCAG 2.2 contrast checks and a Fix button; typography, widths and spacing; then a look for a few blocks (buttons, corners, images, quotes, separator, menu, code), saved in the style as the Site Editor's own block styles, so you can keep changing them there. Add the result to the library, or download it as a zip.
+* **Style Mermaid** makes a variation for the Ipsum theme, with a live preview: start from one of 20 ready styles (or Ipsum itself); choose fonts (39 families in the plugin, pairs from the ready styles, any font installed in the site's Font Library, font pairs for Arabic, Hebrew, Devanagari, Thai, Bengali, Tamil, Gujarati, Gurmukhi, Georgian, Armenian, Ethiopic, Cyrillic and Greek); browse every preset palette, filter them by accent color, or get five moods from one accent; edit colors as in the Site Editor (palette, text, links, headings, captions, gradients, duotone), with WCAG 2.2 contrast checks and a Fix button; typography, widths and spacing; then a look for a few blocks (buttons, corners, images, quotes, separator, menu, code), saved in the style as the Site Editor's own block styles, so you can keep changing them there. Add the result to the library, or download it as a zip.
 * **Browse patterns**: see the site's patterns (the theme's, WordPress's and plugins') with a stored style, or the one Style Mermaid is making, applied. WordPress itself draws them on the site you choose, for the preview only: nothing is saved and the site keeps its own styles. Patterns are grouped by category, with a list to jump to each; "Sample content" shows what visitors see: sample text, menu and posts instead of the site's. Also in Style Mermaid's preview ("Patterns").
 * **Style Mermaid on a public page**: the block "Style Mermaid" lets visitors make a style and download it, with no account. It is off until a site's switch is turned on in Livery's screen.
 * **Light and dark**: a style can keep a second palette, a light or dark "twin" of each colour ("Dark: Background"...), in the Site Editor's own palette. Style Mermaid and the Site Editor (Options ⋮, Add a dark palette) calculate them from the colours and check their contrast first. Each site can show the block "Light and dark switch" (placed after the header's menu, or anywhere, also inside a Navigation block) and follow the visitor's browser preference. The style's own colours stay the default; a visitor's choice stays in their browser. Gradients made from the palette follow; images, duotone and colours typed by hand do not.
@@ -79,6 +79,21 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes the stored variations (shared and sites' own), each site's record of the variation it uses, each site's Style Mermaid switches and light and dark options, the network switch, the fonts Style Mermaid downloaded (`uploads/windrose-livery/cache/`) and the installed font packs (`uploads/windrose-livery/packs/`). Fonts in the Font Library stay, as ordinary installed fonts: sites that applied a variation load them from there. Twin colours stay in sites' styles as plain colours.
 
 == Changelog ==
+
+= 0.9.10 =
+* Security: an imported style package can only bring font files and license texts. License texts are read from files named OFL, UFL, LICENSE, LICENCE, COPYING or COPYRIGHT (alone, or with .txt or .md) and are always stored as .txt files; whatever asks, only .woff2, .woff, .ttf, .otf and .txt files are ever written into a fonts folder (import, font packs, fonts from Google Fonts and Bunny Fonts).
+* Security: on the first request after the update, Livery removes from its fonts folders, on every site, the files that earlier versions had stored there under any other ending. Only files that Livery itself stored are touched: a license text that a style still uses is kept as a .txt file, and a file that a site's styles still use stays. The people who manage the shared library see a notice that names what was removed. On a network where other people could import styles, read that notice after updating.
+* Security: of a list of colors, font sizes, shadows or other presets, only the entries that pass WordPress's own checks are stored, and each entry left out is named in the import's preview. WordPress refuses a preset whose name holds &, <, > or a straight quote, whose slug is not made of letters, digits, hyphens and underscores, or whose value it does not accept as CSS: colors written as rgb(), rgba() or hsl() are refused outside gradients (write them as hex, for example #00000014).
+* Security: a color, size or other value that holds a semicolon or a curly bracket is never stored, in presets and in styles. A single CSS value never needs them.
+* Security: the page that draws patterns in a style is sent with a sandbox policy, so a browser that opens it directly runs nothing in it. Previews work as before.
+* Security: stored style variations have capabilities of their own, which no role holds. Nobody but network administrators can change or delete them through WordPress's other routes (XML-RPC, for example). Livery's own screen works as before.
+* Style Mermaid: the ready style Jukebox writes its soft shadow as a hex color, so it passes WordPress's check of presets (same look).
+* Style Mermaid: a font installed in the Font Library that is larger than 10 MB is left out of a style, as an import refuses it.
+* Save styles as a variation: a file too large to be a font is no longer read before it is refused.
+* Fix: a very long font file name with a dot near its end could be refused on import.
+* Removed: the WP-CLI command rename-colors, a one-off for sites made before WordPress 7.2-beta4 (available from 0.9.0 to 0.9.9).
+* Texts: the privacy policy text now says when this website contacts GitHub, Google Fonts or Bunny Fonts; the readme says 39 font families, as the plugin holds.
+* Code: the tests on GitHub also run on the newest WordPress release, not only on the nightly build.
 
 = 0.9.9 =
 * Style Mermaid and the ready styles use Ipsum's font size names of WordPress 7.2 final: its largest size is xx-large since 7.2 RC4 (was 2-x-large). A style made with an earlier version defines 2-x-large in place of Ipsum's xx-large, so text with Ipsum's largest size shows at the normal size: make the style again.

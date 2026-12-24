@@ -10,7 +10,8 @@
  *   (`wp_theme_json_data_user`, core's public filter) and core's block theme canvas renders core Pattern blocks, so
  *   the stylesheet, fonts and HTML are what the site would show with the style applied, byte for byte.
  *   Fields: `style` and `scope` (a stored style) or `recipe` (Style Mermaid's unsaved style), `category`, `sample`,
- *   `_wpnonce`. Nothing is saved (not even the menu the Navigation block makes on a site's first visit).
+ *   `_wpnonce`. Nothing is saved (not even the menu the Navigation block makes on a site's first visit). Sent with
+ *   `Content-Security-Policy: sandbox` (`headers()`): it is read with `fetch()`, never opened as a page.
  * - Patterns of another plugin (0.7, for Windrose Knotboard): `source` (the plugin's key), `items` (its own item keys,
  *   comma-separated, in order) and `layout` (`list`: each after its label; `page`: one after the other, as a page).
  *   The plugin answers the filter `windrose_livery_pattern_items` (null, source, items, visitor) with a list of
@@ -235,13 +236,30 @@ final class Patterns {
 	}
 
 	/**
+	 * Headers of the page of patterns. `Content-Security-Policy: sandbox` (nothing allowed): the page holds patterns'
+	 * own markup on this site's address, so a browser that opens it as a page (a form on another website sent here)
+	 * runs no script in it and treats it as another origin. Livery's screens, Style Mermaid and other plugins' libraries
+	 * never open it: they fetch its HTML and show it in frames of their own that run no scripts.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function headers(): array {
+		return array(
+			'X-Robots-Tag'            => 'noindex, nofollow',
+			'Content-Security-Policy' => 'sandbox',
+		);
+	}
+
+	/**
 	 * Renders the page of patterns (template_redirect), or answers with a JSON error.
 	 *
 	 * @return void
 	 */
 	public static function render(): void {
 		nocache_headers();
-		header( 'X-Robots-Tag: noindex, nofollow' );
+		foreach ( self::headers() as $name => $value ) {
+			header( $name . ': ' . $value );
+		}
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		if ( 'post' !== $method ) {
 			self::fail( new WP_Error( 'windrose_livery_method', __( 'Patterns are shown from Livery’s screen or Style Mermaid.', 'windrose-livery' ), array( 'status' => 405 ) ) );

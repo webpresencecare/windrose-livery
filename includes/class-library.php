@@ -19,6 +19,11 @@
  * | `_windrose_livery_files`      | Its font and license files: stored name, original name, family, kind   |
  * | `_windrose_livery_own`        | 1 for a site's own style (scope = that site)                            |
  *
+ * The post type has capabilities of its own (`edit_windrose_livery_styles`...), which no role holds and nothing
+ * grants: WordPress's own routes (XML-RPC...) let nobody but network administrators (who hold every capability)
+ * change a stored style. Livery itself never asks for them: its routes check `can_manage()` and its own delete also
+ * removes the font files.
+ *
  * @package Windrose\Livery
  */
 
@@ -48,6 +53,7 @@ final class Library {
 	public const META_VERSION = '_windrose_livery_version';
 	public const META_FILES   = '_windrose_livery_files';
 	public const META_OWN     = '_windrose_livery_own';
+	public const CAP_PREFIX   = 'windrose_livery_style';
 	public const TITLE_MAX    = 80;
 	public const MAX_ITEMS    = 200;
 
@@ -82,7 +88,8 @@ final class Library {
 	}
 
 	/**
-	 * Registers the private post type (no screen, no REST, no export: Livery's own screen manages it).
+	 * Registers the private post type (no screen, no REST, no export, capabilities nobody holds: Livery's own screen
+	 * manages it).
 	 *
 	 * @return void
 	 */
@@ -104,6 +111,8 @@ final class Library {
 				'rewrite'             => false,
 				'can_export'          => false,
 				'supports'            => array( 'title' ),
+				'capability_type'     => array( self::CAP_PREFIX, self::CAP_PREFIX . 's' ),
+				'map_meta_cap'        => true,
 			)
 		);
 	}

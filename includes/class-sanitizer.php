@@ -6,7 +6,7 @@
  *
  * - only `title`, `description`, `settings` and `styles` are kept; block style partials (`blockTypes`) are refused;
  * - settings and styles go through core's own checks (`WP_Theme_JSON::remove_insecure_properties()`: unknown keys
- *   and unsafe CSS values out). Core expects presets grouped by origin, as the Site Editor saves them, while variation
+ *   and unsafe CSS values out), and no value may hold `;`, `{` or `}`. Core expects presets grouped by origin, as the Site Editor saves them, while variation
  *   files list them directly: they are grouped as "theme" for the check, then ungrouped again;
  * - nothing that loads a file: any value with `url(`, background images, custom CSS with `url(` or `@import`;
  * - custom CSS (`css`) only for users who may edit CSS and add unfiltered HTML, never with `<`;
@@ -323,12 +323,15 @@ final class Sanitizer {
 	}
 
 	/**
-	 * Keeps the leaves of `$value` whose dotted path is in `$allowed`; notes the others.
+	 * Keeps the leaves of `$value` whose dotted path is in `$allowed`; notes the others. A list (a palette, font
+	 * sizes...) is a leaf whose entries core checks one by one: only the entries core kept are returned. A value that
+	 * holds `;`, `{` or `}` is never kept (`leaves_its_value()`).
 	 *
-	 * @param mixed               $value   Original value.
-	 * @param array<string, true> $allowed Dotted leaf paths core kept (lists count as leaves).
-	 * @param string              $path    Dotted path of `$value`.
-	 * @param array               $notes   Notes, added to.
+	 * @param mixed                $value   Original value.
+	 * @param array<string, mixed> $allowed Dotted leaf paths core kept (lists count as leaves), each with what core
+	 *                                      kept there.
+	 * @param string               $path    Dotted path of `$value`.
+	 * @param array                $notes   Notes, added to.
 	 * @phpstan-param list<string> $notes
 	 * @return mixed Null when nothing is kept.
 	 */
@@ -336,13 +339,30 @@ final class Sanitizer {
 		if ( array() === $value ) {
 			return null;
 		}
-		if ( ! is_array( $value ) || array_is_list( $value ) ) {
-			if ( isset( $allowed[ $path ] ) ) {
+		if ( ! is_array( $value ) ) {
+			if ( array_key_exists( $path, $allowed ) && ! self::leaves_its_value( $value ) ) {
 				return $value;
 			}
 			/* translators: %s: setting or style. */
 			$notes[] = sprintf( __( 'Left out: %s (unknown, or not a safe value).', 'windrose-livery' ), str_replace( '.', ' › ', $path ) );
 			return null;
+		}
+		if ( array_is_list( $value ) ) {
+			$kept = is_array( $allowed[ $path ] ?? null ) && array_is_list( $allowed[ $path ] ) ? $allowed[ $path ] : array();
+			$kept = array_values( array_filter( $kept, static fn( $entry ): bool => ! self::leaves_its_value( $entry ) ) );
+			if ( array() === $kept ) {
+				/* translators: %s: setting or style. */
+				$notes[] = sprintf( __( 'Left out: %s (unknown, or not a safe value).', 'windrose-livery' ), str_replace( '.', ' › ', $path ) );
+				return null;
+			}
+			foreach ( $value as $index => $entry ) {
+				if ( ! in_array( $entry, $kept, true ) ) {
+					$label = is_array( $entry ) && is_string( $entry['slug'] ?? null ) ? sanitize_text_field( $entry['slug'] ) : (string) ( $index + 1 );
+					/* translators: %s: setting or style. */
+					$notes[] = sprintf( __( 'Left out: %s (unknown, or not a safe value).', 'windrose-livery' ), str_replace( '.', ' › ', $path ) . ' › ' . $label );
+				}
+			}
+			return $kept;
 		}
 		$out = array();
 		foreach ( $value as $key => $child ) {
@@ -355,11 +375,34 @@ final class Sanitizer {
 	}
 
 	/**
-	 * Dotted leaf paths of a structure (lists are leaves).
+	 * Whether a value, or any text in it (a preset's `name` apart: a label, never printed as CSS), holds `;`, `{` or
+	 * `}`. They have no place in a single CSS value (colors, sizes, `clamp()`, `var()`, gradients and font lists never
+	 * need them), and a value that holds one could close its declaration: refused here whatever WordPress's own check
+	 * says.
+	 *
+	 * @param mixed $value Value.
+	 * @return bool
+	 */
+	private static function leaves_its_value( $value ): bool {
+		if ( is_string( $value ) ) {
+			return 1 === preg_match( '/[;{}]/', $value );
+		}
+		if ( is_array( $value ) ) {
+			foreach ( $value as $key => $child ) {
+				if ( 'name' !== $key && self::leaves_its_value( $child ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Dotted leaf paths of a structure (lists are leaves), each with its value.
 	 *
 	 * @param array<mixed> $value  Structure.
 	 * @param string       $prefix Dotted path of the structure.
-	 * @return array<string, true>
+	 * @return array<string, mixed>
 	 */
 	private static function leaf_paths( array $value, string $prefix ): array {
 		$paths = array();
@@ -368,7 +411,7 @@ final class Sanitizer {
 			if ( is_array( $child ) && array() !== $child && ! array_is_list( $child ) ) {
 				$paths += self::leaf_paths( $child, $path );
 			} else {
-				$paths[ $path ] = true;
+				$paths[ $path ] = $child;
 			}
 		}
 		return $paths;

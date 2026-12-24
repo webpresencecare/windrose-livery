@@ -329,6 +329,8 @@ add_filter( 'windrose_livery_pattern_items', static function ( $items, $source, 
 		const render = `${ ROOT }/${ SITE }/?windrose_livery_patterns=1`;
 		const answer = await visitor.request.post( render, { form: { recipe, source: 'e2e', items: 'hours,secret,hero', layout: 'page' } } );
 		expect( answer.status() ).toBe( 200 );
+		// Opened as a page it would run nothing: the screens fetch it and show it in their own frames.
+		expect( answer.headers()[ 'content-security-policy' ] ).toBe( 'sandbox' );
 		const html = await answer.text();
 		expect( html.indexOf( 'Library hours E2E' ) ).toBeGreaterThan( 0 );
 		expect( html.indexOf( 'Library hero E2E' ) ).toBeGreaterThan( html.indexOf( 'Library hours E2E' ) );

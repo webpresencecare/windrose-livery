@@ -241,4 +241,47 @@ class ScopeTest extends Livery_TestCase {
 		$this->assertStringContainsString( '"shared":true', $before, 'A network administrator: both.' );
 		$this->assertStringContainsString( '"own":true', $before );
 	}
+
+	public function test_wordpress_own_routes_let_nobody_but_network_administrators_change_stored_styles(): void {
+		$shared = $this->import_as( 0, $this->brand_zip() );
+		$own    = $this->import_as( self::$ipsum_site, $this->brand_zip( $this->brand( 'Own Brand' ) ) );
+		$type   = get_post_type_object( Library::POST_TYPE );
+		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
+		$author = self::factory()->user->create( array( 'role' => 'author' ) );
+		add_user_to_blog( self::$ipsum_site, $editor, 'editor' );
+		update_site_option( Network::OPTION, array( 'site_admins' => true ) );
+
+		// Editors and Authors of the library sites: nothing, by any of the post type's capabilities.
+		foreach ( array( $editor, $author ) as $user ) {
+			wp_set_current_user( $user );
+			foreach ( array( 'edit_post', 'delete_post', 'read_post' ) as $cap ) {
+				$this->assertFalse( current_user_can( $cap, $shared['id'] ), $cap );
+			}
+			foreach ( array( 'edit_posts', 'create_posts', 'publish_posts', 'edit_others_posts', 'delete_posts', 'read_private_posts' ) as $cap ) {
+				$this->assertFalse( current_user_can( $type->cap->$cap ), $cap );
+			}
+		}
+		wp_set_current_user( $editor );
+		switch_to_blog( self::$ipsum_site );
+		$this->assertFalse( current_user_can( 'edit_post', $own['id'] ) );
+		$this->assertFalse( current_user_can( 'delete_post', $own['id'] ) );
+		restore_current_blog();
+
+		// A site administrator manages the site's own styles in Livery (its delete also removes the font files), not
+		// through WordPress's other routes.
+		wp_set_current_user( self::$admin );
+		$this->site_admin();
+		$this->assertTrue( Library::can_manage_site( self::$ipsum_site ) );
+		$this->assertFalse( current_user_can( 'delete_post', $shared['id'] ) );
+		switch_to_blog( self::$ipsum_site );
+		$this->assertFalse( current_user_can( 'edit_post', $own['id'] ) );
+		$this->assertFalse( current_user_can( 'delete_post', $own['id'] ) );
+		$this->assertFalse( current_user_can( $type->cap->create_posts ) );
+		restore_current_blog();
+
+		// Network administrators hold every capability.
+		grant_super_admin( self::$admin );
+		$this->assertTrue( current_user_can( 'edit_post', $shared['id'] ) );
+		$this->assertTrue( current_user_can( 'delete_post', $shared['id'] ) );
+	}
 }

@@ -49,7 +49,7 @@ final class Packs {
 	public const MAX_JSON     = 204800;
 
 	/**
-	 * What this version's packs hold, before installing (`assets/mermaid/packs.json`, written by the build).
+	 * What the packs hold, before installing (`assets/mermaid/packs.json`, written by the build that made them).
 	 *
 	 * @return array<string, array{file: string, bytes: int, families: list<array{name: string, slug: string, generic: string, sizeAdjust: string}>}>
 	 */
@@ -243,7 +243,8 @@ final class Packs {
 				}
 				foreach ( $read['files'] as $relative => $bytes ) {
 					$target = $base . '/' . $relative;
-					if ( ! wp_mkdir_p( dirname( $target ) ) || ! Files::write( $target, $bytes ) ) {
+					// read_zip() only names .woff2 fonts and .txt licenses; checked again where the file is written.
+					if ( ! Fonts::allowed_extension( $relative ) || ! wp_mkdir_p( dirname( $target ) ) || ! Files::write( $target, $bytes ) ) {
 						$fs->rmdir( $base, true );
 						return new WP_Error( 'windrose_livery_pack_write', __( 'The pack could not be written in the uploads folder.', 'windrose-livery' ), array( 'status' => 500 ) );
 					}

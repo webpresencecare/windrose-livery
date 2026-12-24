@@ -225,4 +225,126 @@ class ImportTest extends Livery_TestCase {
 		$this->assertSame( 2, $again['version'] );
 		$this->assertSame( $saved['hash'], $again['hash'] );
 	}
+
+	public function test_only_license_texts_with_known_names_are_stored_and_always_as_txt(): void {
+		$zip   = $this->brand_zip(
+			array(),
+			array(
+				'harbour/fonts/baloo/LICENSE.php'   => '<?php echo "not a license";',
+				'harbour/fonts/baloo/LICENSE.phtml' => '<?php echo "not a license";',
+				'harbour/fonts/baloo/COPYING.html'  => '<script>alert(1)</script>',
+				'harbour/fonts/baloo/COPYRIGHT.svg' => '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
+				'harbour/fonts/baloo/OFL.txt.php'   => '<?php echo "not a license";',
+				'harbour/fonts/baloo/OFL-1.1.txt'   => 'Another name',
+				'harbour/fonts/cabin/LICENSE'       => "Copyright Cabin\nNo extension\n",
+				'harbour/fonts/cabin/COPYING.md'    => "# Copying\n\nMarkdown\n",
+			)
+		);
+		$saved = Importer::import( $zip, 'harbour.zip', array( 'dry_run' => false ) );
+
+		$this->assertIsArray( $saved );
+		$files = Library::get( $saved['id'] )['files'];
+		$names = array_column( $files, 'name' );
+		sort( $names );
+		$this->assertSame( array( 'COPYING.txt', 'LICENSE.txt', 'OFL.txt', 'OFL.txt', 'baloo-400-normal.woff2', 'cabin-400-normal.woff2' ), $names, 'A license named .md is a text too, kept as .txt.' );
+		foreach ( $files as $file ) {
+			$this->assertMatchesRegularExpression( '/\.(woff2|txt)$/', $file['stored'] );
+		}
+		$written = array_map( 'basename', (array) glob( Fonts::dir()['path'] . '/*' ) );
+		$this->assertCount( 6, $written );
+		$this->assertSame( array(), preg_grep( '/\.(woff2|txt)$/', $written, PREG_GREP_INVERT ), 'Nothing but fonts and .txt files in the fonts folder.' );
+		$this->assertSame( array(), preg_grep( '/php|html|svg/i', $written ) );
+	}
+
+	/**
+	 * @dataProvider refused_names
+	 */
+	public function test_nothing_but_fonts_and_txt_files_is_ever_written( string $name ): void {
+		$stored = '0123456789abcdef-' . $name;
+		$this->assertTrue( Fonts::valid_name( $stored ), 'The name has the stored shape: only its ending is refused.' );
+
+		$result = Fonts::write( $stored, 'content' );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'windrose_livery_file_name', $result->get_error_code() );
+		$this->assertFileDoesNotExist( Fonts::dir()['path'] . '/' . $stored );
+	}
+
+	/**
+	 * @return array<string, array{string}>
+	 */
+	public static function refused_names(): array {
+		return array(
+			'php'          => array( 'LICENSE.php' ),
+			'PHP'          => array( 'LICENSE.PHP' ),
+			'phtml'        => array( 'LICENSE.phtml' ),
+			'html'         => array( 'LICENSE.html' ),
+			'svg'          => array( 'LICENSE.svg' ),
+			'htaccess'     => array( 'x.htaccess' ),
+			'no extension' => array( 'LICENSE' ),
+			'txt then php' => array( 'OFL.txt.php' ),
+			'trailing dot' => array( 'LICENSE.php.' ),
+		);
+	}
+
+	public function test_fonts_and_txt_files_are_written(): void {
+		foreach ( array( 'OFL.txt', 'a.woff2', 'a.woff', 'a.ttf', 'a.OTF' ) as $name ) {
+			$this->assertTrue( Fonts::write( '0123456789abcdef-' . $name, 'content' ), $name );
+			$this->assertFileExists( Fonts::dir()['path'] . '/0123456789abcdef-' . $name );
+		}
+		$this->assertWPError( Fonts::write( '0123456789abcdef-.htaccess', 'content' ), 'A name starting with a dot never had the stored shape.' );
+	}
+
+	public function test_stored_names_end_in_a_font_or_txt_extension(): void {
+		$hash = substr( hash( 'sha256', 'x' ), 0, 16 );
+		$this->assertSame( $hash . '-Inter-Regular.woff2', Fonts::stored_name( 'Inter-Regular.woff2', 'x' ), 'Unchanged for fonts.' );
+		$this->assertSame( $hash . '-OFL.txt', Fonts::stored_name( 'OFL.txt', 'x' ), 'Unchanged for license texts.' );
+		$this->assertSame( $hash . '-LICENSE.txt', Fonts::stored_name( 'LICENSE', 'x' ) );
+		$this->assertSame( $hash . '-LICENSE-php.txt', Fonts::stored_name( 'LICENSE.php', 'x' ) );
+		$this->assertSame( $hash . '-LICENSE-md.txt', Fonts::stored_name( 'LICENSE.md', 'x' ) );
+		$this->assertSame( $hash . '-htaccess.txt', Fonts::stored_name( '.htaccess', 'x' ) );
+		$long = Fonts::stored_name( str_repeat( 'a', 200 ) . '.woff2', 'x' );
+		$this->assertStringEndsWith( '.woff2', $long, 'A long name keeps its extension.' );
+		$this->assertSame( 16 + 1 + 120, strlen( $long ) );
+		$dotted = Fonts::stored_name( str_repeat( 'a', 113 ) . '.b.woff2', 'x' );
+		$this->assertTrue( Fonts::valid_name( $dotted ), 'Cut just after a dot: no two dots in a row.' );
+		$this->assertStringEndsWith( 'a.woff2', $dotted );
+		$this->assertTrue( Fonts::write( $dotted, 'content' ) );
+		foreach ( array( 'x.php', 'x.phtml', 'x.html', 'x.svg', 'x.htaccess', 'x.txt.php', 'x' ) as $name ) {
+			$stored = Fonts::stored_name( $name, 'x' );
+			$this->assertTrue( Fonts::valid_name( $stored ) && Fonts::allowed_extension( $stored ), $name );
+			$this->assertSame( 1, substr_count( $stored, '.' ), $name );
+		}
+	}
+
+	public function test_a_license_stored_under_another_ending_is_copied_as_txt(): void {
+		// A site's own style whose license was stored without .txt (as versions before 0.9.10 did).
+		$saved  = Library::with_scope( self::$ipsum_site, fn() => Importer::import( $this->brand_zip(), 'harbour.zip', array( 'dry_run' => false ) ) );
+		$folder = Library::with_scope( self::$ipsum_site, static fn(): string => Fonts::dir()['path'] );
+		switch_to_blog( self::$ipsum_site );
+		$files = json_decode( (string) get_post_meta( $saved['id'], Library::META_FILES, true ), true );
+		foreach ( $files as $i => $file ) {
+			if ( 'license' === $file['kind'] && 'baloo' === $file['family'] ) {
+				$old = substr( $file['stored'], 0, -4 ) . '.php';
+				rename( $folder . '/' . $file['stored'], $folder . '/' . $old );
+				$files[ $i ]['stored'] = $old;
+				$files[ $i ]['name']   = 'OFL.php';
+			}
+		}
+		update_post_meta( $saved['id'], Library::META_FILES, wp_slash( (string) wp_json_encode( $files ) ) );
+		restore_current_blog();
+		Library::flush();
+
+		$copy = Importer::copy_to_shared( self::$ipsum_site, $saved['id'], array( 'dry_run' => false ) );
+
+		$this->assertIsArray( $copy );
+		$shared = Library::get( $copy['id'] )['files'];
+		$this->assertCount( 4, $shared, 'The license travels with its font.' );
+		foreach ( $shared as $file ) {
+			$this->assertMatchesRegularExpression( '/\.(woff2|txt)$/', $file['stored'] );
+			$this->assertMatchesRegularExpression( '/\.(woff2|txt)$/', $file['name'] );
+			$this->assertTrue( Fonts::exists( $file['stored'] ) );
+		}
+		$this->assertSame( array(), preg_grep( '/\.(woff2|txt)$/', array_map( 'basename', (array) glob( Fonts::dir()['path'] . '/*' ) ), PREG_GREP_INVERT ) );
+	}
 }

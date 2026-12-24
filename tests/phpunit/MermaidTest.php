@@ -658,4 +658,15 @@ class MermaidTest extends Livery_TestCase {
 		$this->assertStringContainsString( 'data-windrose-livery-mermaid', $html );
 		$this->assertTrue( wp_script_is( Mermaid::HANDLE, 'enqueued' ) );
 	}
+
+	public function test_the_font_cache_writes_nothing_but_fonts_and_txt_files(): void {
+		$write = new ReflectionMethod( Remote_Fonts::class, 'write' );
+		wp_mkdir_p( Remote_Fonts::dir()['path'] );
+		foreach ( array( 'x.php', 'x.phtml', 'x.html', 'x.svg', 'x.htaccess', 'x' ) as $name ) {
+			$this->assertFalse( $write->invoke( null, '0123456789abcdef-' . $name, 'content' ), $name );
+			$this->assertFileDoesNotExist( Remote_Fonts::dir()['path'] . '/0123456789abcdef-' . $name );
+		}
+		$this->assertTrue( $write->invoke( null, '0123456789abcdef-LICENSE.txt', 'content' ) );
+		$this->assertTrue( $write->invoke( null, '0123456789abcdef-x.woff2', 'content' ) );
+	}
 }

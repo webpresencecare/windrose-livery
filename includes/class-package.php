@@ -7,7 +7,7 @@
  * |----------------------------|---------------------------------------------------------------------|
  * | `my-brand/my-brand.json`   | theme.json shape: title, settings, styles                           |
  * | `my-brand/fonts.json`      | `{ "fontFamilies": [ ... ] }`, sources relative to this folder      |
- * | `my-brand/fonts/...`       | Font files, and their license texts (OFL.txt, LICENSE...)           |
+ * | `my-brand/fonts/...`       | Font files, and their license texts (OFL.txt, LICENSE.txt...)       |
  *
  * Nothing is ever extracted to disk: entries are read in memory, by name, within size limits, and a source is only
  * looked up inside the variation's folder (no "..", no absolute path, no address).
@@ -227,21 +227,24 @@ final class Package {
 	}
 
 	/**
-	 * License texts next to a file of the package (OFL.txt, LICENSE, COPYING...).
+	 * License texts next to a file of the package. Only these names count, in any case: OFL, UFL, LICENSE, LICENCE,
+	 * COPYING and COPYRIGHT, alone or with `.txt` or `.md` (OFL.txt, LICENSE, LICENSE.md). They are always kept as
+	 * `.txt` files (LICENSE and LICENSE.md become LICENSE.txt); a file with any other ending (LICENSE.php,
+	 * LICENSE.html, OFL-1.1.txt) is not read.
 	 *
 	 * @param string $name Entry name of a font file.
-	 * @return array<string, string> File name => text.
+	 * @return array<string, string> File name (ending in .txt) => text.
 	 */
 	public function licenses_near( string $name ): array {
 		$dir   = dirname( $name );
 		$found = array();
 		foreach ( array_keys( $this->entries ) as $entry ) {
-			if ( dirname( $entry ) !== $dir || 1 !== preg_match( '/^(OFL|LICEN[CS]E|COPYING|COPYRIGHT)([._-][A-Za-z0-9._-]*)?$/i', wp_basename( $entry ) ) ) {
+			if ( dirname( $entry ) !== $dir || 1 !== preg_match( '/^(OFL|UFL|LICEN[CS]E|COPYING|COPYRIGHT)(\.(txt|md))?\z/i', wp_basename( $entry ), $m ) ) {
 				continue;
 			}
 			$text = $this->entry( $entry, Fonts::MAX_LICENSE );
 			if ( null !== $text && Fonts::check_license( $text ) ) {
-				$found[ wp_basename( $entry ) ] = $text;
+				$found[ $m[1] . '.txt' ] = $text;
 			}
 		}
 		return $found;

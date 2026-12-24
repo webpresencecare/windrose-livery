@@ -143,11 +143,16 @@ final class Importer {
 			if ( '' === $path ) {
 				return null;
 			}
-			$bytes = (string) Files::read( $path );
-			$name  = wp_basename( $path );
+			$name = wp_basename( $path );
 			if ( 1 === preg_match( '/^[a-f0-9]{16}-(.+)$/', $name, $m ) && Fonts::valid_name( $name ) ) {
 				$name = $m[1];
 			}
+			// The size before the content: a file too large to be a font is never read into memory.
+			if ( (int) filesize( $path ) > Fonts::MAX_FONT ) {
+				/* translators: %s: file name. */
+				return new WP_Error( 'windrose_livery_font_size', sprintf( __( '%s is larger than 10 MB.', 'windrose-livery' ), $name ) );
+			}
+			$bytes = (string) Files::read( $path );
 			$check = Fonts::check_font( $name, $bytes );
 			if ( is_wp_error( $check ) ) {
 				return $check;
@@ -392,6 +397,11 @@ final class Importer {
 	 * @return void
 	 */
 	private static function add_pending( array &$pending, string $stored, string $name, string $family, string $kind, string $bytes ): void {
+		if ( 'license' === $kind && ! Fonts::allowed_extension( $stored ) ) {
+			// A license text stored by an earlier version under another ending (or none): stored again as .txt.
+			$stored = Fonts::stored_name( $name, $bytes );
+			$name   = (string) preg_replace( '/^[a-f0-9]{16}-/', '', $stored );
+		}
 		if ( isset( $pending[ $stored ] ) ) {
 			return;
 		}

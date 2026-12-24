@@ -13,5 +13,3 @@ parameters:
         - includes
     bootstrapFiles:
         - stubs/constants.php
-    scanFiles:
-        - stubs/wp-cli.php

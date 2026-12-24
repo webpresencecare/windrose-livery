@@ -11,7 +11,8 @@
  * is shown or applied. Nothing is ever loaded from another host.
  *
  * Accepted: WOFF2, WOFF, TrueType and OpenType files, recognized by their first bytes (not their extension), at most
- * 10 MB each; license texts (OFL.txt, LICENSE...) at most 200 KB.
+ * 10 MB each; license texts (OFL.txt, LICENSE.txt...) at most 200 KB. Only names ending in .woff2, .woff, .ttf, .otf
+ * or .txt are ever written (`allowed_extension()`), whatever asks for it: the folder is served by the web server.
  *
  * @package Windrose\Livery
  */
@@ -150,7 +151,30 @@ final class Fonts {
 		if ( '' === $base ) {
 			$base = 'file';
 		}
-		return substr( hash( 'sha256', $bytes ), 0, 16 ) . '-' . substr( $base, 0, 120 );
+		// Only a font or .txt extension is stored: any other name (LICENSE, notes.md, x.php) becomes a .txt name
+		// without dots (LICENSE.txt, notes-md.txt, x-php.txt). A long name is cut before its extension.
+		$ext = pathinfo( $base, PATHINFO_EXTENSION );
+		if ( self::allowed_extension( $base ) ) {
+			$base = substr( $base, 0, -1 - strlen( $ext ) );
+		} else {
+			$base = str_replace( '.', '-', $base );
+			$ext  = 'txt';
+		}
+		// Cut, and never ending in a dot: two dots in a row are refused as a stored name.
+		return substr( hash( 'sha256', $bytes ), 0, 16 ) . '-' . rtrim( substr( $base, 0, 119 - strlen( $ext ) ), '.' ) . '.' . $ext;
+	}
+
+	/**
+	 * Whether a file name ends in an extension that may be written into a fonts folder: a font format or .txt.
+	 * The folders are served by the web server, so nothing it could run or show as a page is ever stored
+	 * (.php, .phtml, .html, .svg, .htaccess, no extension...).
+	 *
+	 * @param string $name File name (stored or not).
+	 * @return bool
+	 */
+	public static function allowed_extension( string $name ): bool {
+		$ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+		return 'txt' === $ext || isset( self::FORMATS[ $ext ] );
 	}
 
 	/**
@@ -221,14 +245,15 @@ final class Fonts {
 	}
 
 	/**
-	 * Writes a file into the fonts folder, unless it is already there (same name = same content).
+	 * Writes a file into the fonts folder, unless it is already there (same name = same content). Refuses any name
+	 * that is not a font or .txt file, whoever calls.
 	 *
 	 * @param string $stored Stored name.
 	 * @param string $bytes  Content.
 	 * @return true|WP_Error
 	 */
 	public static function write( string $stored, string $bytes ) {
-		$path = self::path( $stored );
+		$path = self::allowed_extension( $stored ) ? self::path( $stored ) : '';
 		if ( '' === $path ) {
 			return new WP_Error( 'windrose_livery_file_name', __( 'A file name was refused.', 'windrose-livery' ) );
 		}

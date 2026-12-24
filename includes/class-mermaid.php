@@ -551,7 +551,7 @@ final class Mermaid {
 	}
 
 	/**
-	 * POST /mermaid/packs/<script>: installs a pack from this version's GitHub release (the manager's click).
+	 * POST /mermaid/packs/<script>: installs a pack from the GitHub release that carries the packs (`Packs::release()`; the manager's click).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request

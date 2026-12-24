@@ -215,4 +215,66 @@ class FontLibraryTest extends Livery_TestCase {
 		$this->assertSame( '', Font_Library::face_path( $family ), 'A family is not a face.' );
 		$this->temp[] = $dir . '/lato.woff2';
 	}
+
+	public function test_style_mermaid_never_reads_an_installed_font_larger_than_the_imports_limit(): void {
+		$dir = wp_get_font_dir()['path'];
+		wp_mkdir_p( $dir );
+		$handle = fopen( $dir . '/huge.woff2', 'wb' );
+		fwrite( $handle, 'wOF2' );
+		ftruncate( $handle, 48 * MB_IN_BYTES );
+		fclose( $handle );
+		file_put_contents( $dir . '/fine.woff2', $this->woff2( 'fine' ) );
+		$this->temp[] = $dir . '/huge.woff2';
+		$this->temp[] = $dir . '/fine.woff2';
+		$faces        = array();
+		foreach ( array( 'huge', 'fine' ) as $name ) {
+			$family = wp_insert_post(
+				array(
+					'post_type'    => 'wp_font_family',
+					'post_status'  => 'publish',
+					'post_title'   => ucfirst( $name ),
+					'post_name'    => $name,
+					'post_content' => '{"fontFamily":"' . ucfirst( $name ) . ', serif"}',
+				)
+			);
+			$face   = wp_insert_post(
+				array(
+					'post_type'    => 'wp_font_face',
+					'post_status'  => 'publish',
+					'post_parent'  => $family,
+					'post_title'   => $name . '-400',
+					'post_content' => wp_json_encode(
+						array(
+							'fontFamily' => ucfirst( $name ),
+							'fontWeight' => '400',
+							'fontStyle'  => 'normal',
+							'src'        => wp_get_font_dir()['url'] . '/' . $name . '.woff2',
+						)
+					),
+				)
+			);
+			add_post_meta( $face, '_wp_font_face_file', $name . '.woff2' );
+			$faces[ $name ] = $face;
+		}
+		$add     = new ReflectionMethod( \Windrose\Livery\Builder::class, 'add_file' );
+		$pending = array();
+		$source  = static fn( int $face ): array => array(
+			'token'  => \Windrose\Livery\Builder::TOKEN . 'l:' . $face,
+			'family' => 'x',
+			'kind'   => 'font',
+		);
+
+		memory_reset_peak_usage();
+		$before = memory_get_usage();
+		$huge   = $add->invokeArgs( null, array( &$pending, $source( $faces['huge'] ) ) );
+		$peak   = memory_get_peak_usage() - $before;
+		$this->assertNull( $huge, 'Larger than 10 MB: left out, as an import would refuse it.' );
+		$this->assertLessThan( 16 * MB_IN_BYTES, $peak, 'The 48 MB file was not read.' );
+		$this->assertSame( array(), $pending );
+
+		$fine = $add->invokeArgs( null, array( &$pending, $source( $faces['fine'] ) ) );
+		$this->assertIsString( $fine );
+		$this->assertStringEndsWith( '-fine.woff2', $fine );
+		$this->assertCount( 1, $pending );
+	}
 }

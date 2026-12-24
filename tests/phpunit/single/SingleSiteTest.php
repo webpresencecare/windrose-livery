@@ -146,6 +146,23 @@ class SingleSiteTest extends WP_UnitTestCase {
 		$this->assertSame( 403, rest_do_request( $from_site )->get_status() );
 	}
 
+	public function test_wordpress_own_routes_let_nobody_change_stored_styles(): void {
+		$saved = Importer::import( $this->package(), 'solo.zip', array( 'dry_run' => false ) );
+		$type  = get_post_type_object( Library::POST_TYPE );
+		foreach ( array( self::$admin, self::$editor ) as $user ) {
+			wp_set_current_user( $user );
+			$this->assertFalse( current_user_can( 'edit_post', $saved['id'] ) );
+			$this->assertFalse( current_user_can( 'delete_post', $saved['id'] ) );
+			$this->assertFalse( current_user_can( $type->cap->create_posts ) );
+			$this->assertFalse( current_user_can( $type->cap->edit_posts ) );
+		}
+		$this->assertFalse( current_user_can( 'read_post', $saved['id'] ), 'Reading too: only the person who stored a style may read their own private post, as WordPress lets any author.' );
+		wp_set_current_user( self::$admin );
+		$this->assertTrue( Library::can_manage(), 'Administrators manage the library in Livery.' );
+		$this->assertSame( 200, rest_do_request( new WP_REST_Request( 'DELETE', '/windrose-livery/v1/variations/' . $saved['id'] ) )->get_status() );
+		$this->assertSame( array(), Library::all() );
+	}
+
 	public function test_the_screen_is_under_appearance(): void {
 		global $submenu;
 		set_current_screen( 'dashboard' );

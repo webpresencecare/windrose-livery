@@ -511,8 +511,9 @@ final class Builder {
 			$bytes                  = Packs::read( $pack, $slug, $file );
 			$name                   = $file;
 		} elseif ( str_starts_with( $token, 'l:' ) ) {
-			$path  = Font_Library::face_path( (int) substr( $token, 2 ) );
-			$bytes = '' === $path ? null : Files::read( $path );
+			$path = Font_Library::face_path( (int) substr( $token, 2 ) );
+			// The import's limit, before the file is read: a larger font could not be imported again.
+			$bytes = '' === $path || (int) filesize( $path ) > Fonts::MAX_FONT ? null : Files::read( $path );
 			$name  = (string) preg_replace( '/^[a-f0-9]{16}-/', '', wp_basename( $path ) );
 		}
 		if ( null === $bytes || '' === $bytes ) {

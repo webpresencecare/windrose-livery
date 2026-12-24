@@ -518,4 +518,10 @@ class PatternsTest extends Livery_TestCase {
 		$this->assertSame( '', Mermaid::pattern_library(), 'Web addresses only.' );
 		remove_all_filters( 'windrose_livery_pattern_library' );
 	}
+
+	public function test_the_page_of_patterns_is_sent_sandboxed(): void {
+		$headers = Patterns::headers();
+		$this->assertSame( 'sandbox', $headers['Content-Security-Policy'], 'No allow-scripts, no allow-same-origin: opened as a page it runs nothing on this site’s address.' );
+		$this->assertSame( 'noindex, nofollow', $headers['X-Robots-Tag'] );
+	}
 }
