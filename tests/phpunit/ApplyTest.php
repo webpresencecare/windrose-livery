@@ -53,7 +53,7 @@ class ApplyTest extends Livery_TestCase {
 		$this->assertSame( 1, $record['version'] );
 		$this->assertSame( 'livery', $record['how'] );
 		$this->assertFalse( $record['changed'] );
-		$this->assertContains( '#032649', array_column( (array) ( $merged['theme'] ?? array() ), 'color' ), 'WordPress reads the palette from the saved styles, as the theme’s.' );
+		$this->assertContains( '#1c2b3a', array_column( (array) ( $merged['theme'] ?? array() ), 'color' ), 'WordPress reads the palette from the saved styles, as the theme’s.' );
 	}
 
 	public function test_previous_styles_stay_in_the_revisions(): void {
@@ -92,7 +92,7 @@ class ApplyTest extends Livery_TestCase {
 	public function test_a_new_version_is_seen_as_newer_and_can_be_applied(): void {
 		$item = $this->stored();
 		Applier::apply( $item, array( self::$ipsum_site ) );
-		$v2 = $this->stored( array( 'harbour/fonts/cabin/cabin-400-normal.woff2' => $this->woff2( 'cabin v2' ) ), true );
+		$v2 = $this->stored( array( 'harbour/fonts/capstan/capstan-400-normal.woff2' => $this->woff2( 'capstan v2' ) ), true );
 		$this->assertSame( 2, $v2['version'] );
 
 		$rows = array_column( Applier::sites(), null, 'id' );

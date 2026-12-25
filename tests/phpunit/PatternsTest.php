@@ -201,8 +201,8 @@ class PatternsTest extends Livery_TestCase {
 		$shown = wp_get_global_stylesheet();
 		$fonts = wp_get_global_settings( array( 'typography', 'fontFamilies' ) );
 		Patterns::stop_data();
-		$this->assertStringContainsString( '--wp--preset--color--base: #fff7f5', $shown );
-		$this->assertStringNotContainsString( '#fff7f5', wp_get_global_stylesheet(), 'Nothing saved.' );
+		$this->assertStringContainsString( '--wp--preset--color--base: #fbf6ef', $shown );
+		$this->assertStringNotContainsString( '#fbf6ef', wp_get_global_stylesheet(), 'Nothing saved.' );
 
 		$results = Applier::apply( $item, array( get_current_blog_id() ) );
 		$this->assertSame( 'applied', $results[0]['status'] );
@@ -280,7 +280,7 @@ class PatternsTest extends Livery_TestCase {
 			array(
 				array(
 					'slug'  => 'accent-1',
-					'color' => '#a12700',
+					'color' => '#8c2f1b',
 				),
 			)
 		);

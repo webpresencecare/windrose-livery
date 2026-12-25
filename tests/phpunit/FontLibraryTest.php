@@ -51,13 +51,13 @@ class FontLibraryTest extends Livery_TestCase {
 
 		$this->assertSame( wp_get_font_dir()['path'], Fonts::dir()['path'], 'The folder WordPress puts installed fonts in.' );
 		$families = $this->families();
-		$this->assertSame( array( 'baloo', 'cabin' ), array_keys( $families ) );
-		$this->assertSame( 'Baloo', $families['baloo']->post_title );
-		$this->assertSame( '1', get_post_meta( $families['baloo']->ID, Font_Library::META, true ) );
+		$this->assertSame( array( 'anchorage', 'capstan' ), array_keys( $families ) );
+		$this->assertSame( 'Anchorage', $families['anchorage']->post_title );
+		$this->assertSame( '1', get_post_meta( $families['anchorage']->ID, Font_Library::META, true ) );
 
 		$faces = get_children(
 			array(
-				'post_parent' => $families['baloo']->ID,
+				'post_parent' => $families['anchorage']->ID,
 				'post_type'   => 'wp_font_face',
 			)
 		);
@@ -70,7 +70,7 @@ class FontLibraryTest extends Livery_TestCase {
 
 		// WordPress's own route lists them like any installed font.
 		$listed = rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/font-families' ) )->get_data();
-		$this->assertContains( 'baloo', array_column( array_column( $listed, 'font_family_settings' ), 'slug' ) );
+		$this->assertContains( 'anchorage', array_column( array_column( $listed, 'font_family_settings' ), 'slug' ) );
 	}
 
 	public function test_an_installed_family_is_used_and_no_face_is_doubled(): void {
@@ -78,9 +78,9 @@ class FontLibraryTest extends Livery_TestCase {
 			array(
 				'post_type'    => 'wp_font_family',
 				'post_status'  => 'publish',
-				'post_title'   => 'Baloo',
-				'post_name'    => 'baloo',
-				'post_content' => '{"fontFamily":"Baloo"}',
+				'post_title'   => 'Anchorage',
+				'post_name'    => 'anchorage',
+				'post_content' => '{"fontFamily":"Anchorage"}',
 			)
 		);
 		Importer::import( $this->brand_zip(), 'h.zip', array( 'dry_run' => false ) );
@@ -90,7 +90,7 @@ class FontLibraryTest extends Livery_TestCase {
 			array( 'dry_run' => false )
 		);
 		$families = $this->families();
-		$this->assertSame( $existing, $families['baloo']->ID );
+		$this->assertSame( $existing, $families['anchorage']->ID );
 		$this->assertSame( '', get_post_meta( $existing, Font_Library::META, true ), 'Not marked as Livery’s.' );
 		$this->assertCount(
 			1,
@@ -113,23 +113,23 @@ class FontLibraryTest extends Livery_TestCase {
 	}
 
 	public function test_deleting_a_font_in_use_is_refused_once_then_allowed(): void {
-		$saved = Importer::import( $this->brand_zip(), 'h.zip', array( 'dry_run' => false ) );
-		$item  = Library::get( $saved['id'] );
-		$baloo = $this->families()['baloo']->ID;
+		$saved     = Importer::import( $this->brand_zip(), 'h.zip', array( 'dry_run' => false ) );
+		$item      = Library::get( $saved['id'] );
+		$anchorage = $this->families()['anchorage']->ID;
 		Applier::apply( $item, array( self::$ipsum_site ) );
 
-		$first = $this->delete_family( $baloo );
+		$first = $this->delete_family( $anchorage );
 		$this->assertSame( 409, $first->get_status() );
 		$message = $first->as_error()->get_error_message();
 		$this->assertStringStartsWith( ' ', $message, 'Core’s dialog puts it right after its own sentence.' );
 		$this->assertStringContainsString( '“Harbour Brand”', $message );
 		$this->assertStringContainsString( '1 site', $message );
 		$this->assertStringContainsString( 'Delete it again within 10 minutes', $message );
-		$this->assertNotNull( get_post( $baloo ) );
+		$this->assertNotNull( get_post( $anchorage ) );
 
-		$second = $this->delete_family( $baloo );
+		$second = $this->delete_family( $anchorage );
 		$this->assertSame( 200, $second->get_status() );
-		$this->assertNull( get_post( $baloo ) );
+		$this->assertNull( get_post( $anchorage ) );
 		$this->assertFileDoesNotExist( Fonts::dir()['path'] . '/' . $item['files'][0]['stored'], 'Core deletes the file: the warning said so.' );
 	}
 

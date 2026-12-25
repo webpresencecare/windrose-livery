@@ -182,18 +182,18 @@ class RestTest extends Livery_TestCase {
 	public function test_delete_keeps_font_files_a_site_still_uses(): void {
 		$item = Library::get( Importer::import( $this->brand_zip(), 'h.zip', array( 'dry_run' => false ) )['id'] );
 		Applier::apply( $item, array( self::$ipsum_site ) );
-		$other = Library::get( Importer::import( $this->brand_zip( $this->brand( 'Unused' ), array( 'harbour/fonts/cabin/cabin-400-normal.woff2' => $this->woff2( 'only here' ) ) ), 'u.zip', array( 'dry_run' => false ) )['id'] );
+		$other = Library::get( Importer::import( $this->brand_zip( $this->brand( 'Unused' ), array( 'harbour/fonts/capstan/capstan-400-normal.woff2' => $this->woff2( 'only here' ) ) ), 'u.zip', array( 'dry_run' => false ) )['id'] );
 
 		$kept = $this->call( 'DELETE', '/variations/' . $item['id'] )->get_data();
 		$this->assertTrue( $kept['deleted'] );
-		$this->assertSame( 0, $kept['filesDeleted'], 'The site uses the fonts; Unused shares Baloo and the licenses.' );
+		$this->assertSame( 0, $kept['filesDeleted'], 'The site uses the fonts; Unused shares Anchorage and the licenses.' );
 		$this->assertSame( 2, $kept['fontsKept'] );
 		$this->assertNull( Library::get( $item['id'] ) );
 
 		$gone = $this->call( 'DELETE', '/variations/' . $other['id'] )->get_data();
 		$this->assertGreaterThan( 0, $gone['filesDeleted'] );
-		$this->assertFalse( Fonts::exists( $other['files'][2]['stored'] ), 'Its own Cabin, used by nothing, is deleted.' );
-		$this->assertTrue( Fonts::exists( $item['files'][0]['stored'] ), 'Baloo, used by the site, stays.' );
+		$this->assertFalse( Fonts::exists( $other['files'][2]['stored'] ), 'Its own Capstan, used by nothing, is deleted.' );
+		$this->assertTrue( Fonts::exists( $item['files'][0]['stored'] ), 'Anchorage, used by the site, stays.' );
 	}
 
 	public function test_a_license_stays_while_its_font_stays(): void {

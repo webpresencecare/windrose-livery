@@ -37,7 +37,7 @@ class EditorTest extends Livery_TestCase {
 		$this->assertContains( 'Blue Hour', $titles, 'Ipsum’s own presets are still there.' );
 		$this->assertSame( 'Harbour Brand', end( $titles ) );
 		$ours = end( $data );
-		$this->assertSame( '#032649', $ours['settings']['color']['palette']['theme'][1]['color'], 'Presets grouped by origin, as core gives theme variation files.' );
+		$this->assertSame( '#1c2b3a', $ours['settings']['color']['palette']['theme'][1]['color'], 'Presets grouped by origin, as core gives theme variation files.' );
 		$src = $ours['settings']['typography']['fontFamilies']['theme'][0]['fontFace'][0]['src'][0];
 		$this->assertStringStartsWith( $this->main_fonts()['url'] . '/', $src, 'The main site’s address on every site, never /ipsum-site/wp-content.' );
 		$this->assertStringNotContainsString( 'ipsum-site', $src );
@@ -116,8 +116,8 @@ class EditorTest extends Livery_TestCase {
 		set_current_screen( 'front' );
 		wp_deregister_style( Editor::HANDLE );
 
-		$this->assertStringContainsString( '@font-face{font-family:"Baloo";font-style:normal;font-weight:400;', $css );
+		$this->assertStringContainsString( '@font-face{font-family:"Anchorage";font-style:normal;font-weight:400;', $css );
 		$fonts = preg_quote( (string) wp_parse_url( $this->main_fonts()['url'], PHP_URL_PATH ), '#' );
-		$this->assertMatchesRegularExpression( "#src:url\\('https?://[^']+" . $fonts . "/[a-f0-9]{16}-baloo-400-normal\\.woff2'\\) format\\('woff2'\\)#", $css );
+		$this->assertMatchesRegularExpression( "#src:url\\('https?://[^']+" . $fonts . "/[a-f0-9]{16}-anchorage-400-normal\\.woff2'\\) format\\('woff2'\\)#", $css );
 	}
 }

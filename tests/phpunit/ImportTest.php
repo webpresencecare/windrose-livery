@@ -25,7 +25,7 @@ class ImportTest extends Livery_TestCase {
 		$this->assertSame( 'Harbour Brand', $preview['title'] );
 		$this->assertSame( 'ipsum', $preview['theme'], 'Guessed from the color names base...' );
 		$this->assertSame( array( 'base', 'contrast', 'accent-1' ), array_column( $preview['palette'], 'slug' ) );
-		$this->assertSame( array( 'Baloo', 'Cabin' ), array_column( $preview['fonts'], 'name' ) );
+		$this->assertSame( array( 'Anchorage', 'Capstan' ), array_column( $preview['fonts'], 'name' ) );
 		$this->assertSame( 4, $preview['files'], 'Two fonts and their two licenses.' );
 		$this->assertSame( array(), $preview['notes'] );
 		$this->assertNull( $preview['replaces'] );
@@ -47,7 +47,7 @@ class ImportTest extends Livery_TestCase {
 		$this->assertSame( 'private', get_blog_post( 1, $saved['id'] )->post_status );
 
 		$src = $item['data']['settings']['typography']['fontFamilies'][0]['fontFace'][0]['src'][0];
-		$this->assertMatchesRegularExpression( '/^windrose-livery:[a-f0-9]{16}-baloo-400-normal\.woff2$/', $src );
+		$this->assertMatchesRegularExpression( '/^windrose-livery:[a-f0-9]{16}-anchorage-400-normal\.woff2$/', $src );
 		$this->assertCount( 4, $item['files'] );
 		$this->assertSame( array( 'font', 'license', 'font', 'license' ), array_column( $item['files'], 'kind' ) );
 		foreach ( $item['files'] as $file ) {
@@ -67,10 +67,10 @@ class ImportTest extends Livery_TestCase {
 		$this->assertWPError( $refused );
 		$this->assertSame( 'windrose_livery_exists', $refused->get_error_code() );
 
-		// Version 2: Cabin replaced by another file; the old Cabin file is no longer used by anything.
-		$old_cabin = Library::get( $first['id'] )['files'][2]['stored'];
-		$zip       = $this->brand_zip( array(), array( 'harbour/fonts/cabin/cabin-400-normal.woff2' => $this->woff2( 'cabin v2' ) ) );
-		$second    = Importer::import(
+		// Version 2: Capstan replaced by another file; the old Capstan file is no longer used by anything.
+		$old_capstan = Library::get( $first['id'] )['files'][2]['stored'];
+		$zip         = $this->brand_zip( array(), array( 'harbour/fonts/capstan/capstan-400-normal.woff2' => $this->woff2( 'capstan v2' ) ) );
+		$second      = Importer::import(
 			$zip,
 			'harbour.zip',
 			array(
@@ -82,8 +82,8 @@ class ImportTest extends Livery_TestCase {
 		$this->assertSame( $first['id'], $second['id'] );
 		$this->assertSame( 2, $second['version'] );
 		$this->assertCount( 1, Library::all() );
-		$this->assertFalse( Fonts::exists( $old_cabin ), 'The replaced font file is deleted.' );
-		$this->assertTrue( Fonts::exists( Library::get( $first['id'] )['files'][0]['stored'] ), 'Baloo is unchanged and kept.' );
+		$this->assertFalse( Fonts::exists( $old_capstan ), 'The replaced font file is deleted.' );
+		$this->assertTrue( Fonts::exists( Library::get( $first['id'] )['files'][0]['stored'] ), 'Anchorage is unchanged and kept.' );
 	}
 
 	public function test_same_title_for_another_theme_is_a_separate_variation(): void {
@@ -103,12 +103,12 @@ class ImportTest extends Livery_TestCase {
 	public function test_fonts_outside_the_folder_or_with_wrong_content_are_left_out(): void {
 		$fonts = $this->brand_fonts();
 		$fonts['fontFamilies'][0]['fontFace'][0]['src'] = array( '../../evil.woff2' );
-		$fonts['fontFamilies'][1]['fontFace'][0]['src'] = array( 'fonts/cabin/fake.woff2' );
+		$fonts['fontFamilies'][1]['fontFace'][0]['src'] = array( 'fonts/capstan/fake.woff2' );
 		$zip     = $this->brand_zip(
 			array(),
 			array(
-				'evil.woff2'                     => $this->woff2( 'evil' ),
-				'harbour/fonts/cabin/fake.woff2' => '<?php echo "not a font";',
+				'evil.woff2'                       => $this->woff2( 'evil' ),
+				'harbour/fonts/capstan/fake.woff2' => '<?php echo "not a font";',
 			),
 			$fonts
 		);
@@ -125,7 +125,7 @@ class ImportTest extends Livery_TestCase {
 		$fonts['fontFamilies'][0]['fontFace'][0]['src'] = array( '../outside.woff2' );
 		$zip     = $this->brand_zip( array(), array( 'harbour/../outside.woff2' => $this->woff2( 'outside' ) ), $fonts );
 		$preview = Importer::import( $zip, 'harbour.zip' );
-		$this->assertSame( 2, $preview['files'], 'Only Cabin and its license.' );
+		$this->assertSame( 2, $preview['files'], 'Only Capstan and its license.' );
 		$this->assertStringContainsString( 'not found in the package', implode( "\n", $preview['notes'] ) );
 	}
 
@@ -201,10 +201,10 @@ class ImportTest extends Livery_TestCase {
 		$this->assertSame(
 			array(
 				'harbour-brand/fonts.json',
-				'harbour-brand/fonts/baloo/OFL.txt',
-				'harbour-brand/fonts/baloo/baloo-400-normal.woff2',
-				'harbour-brand/fonts/cabin/OFL.txt',
-				'harbour-brand/fonts/cabin/cabin-400-normal.woff2',
+				'harbour-brand/fonts/anchorage/OFL.txt',
+				'harbour-brand/fonts/anchorage/anchorage-400-normal.woff2',
+				'harbour-brand/fonts/capstan/OFL.txt',
+				'harbour-brand/fonts/capstan/capstan-400-normal.woff2',
 				'harbour-brand/harbour-brand.json',
 			),
 			$names
@@ -230,14 +230,14 @@ class ImportTest extends Livery_TestCase {
 		$zip   = $this->brand_zip(
 			array(),
 			array(
-				'harbour/fonts/baloo/LICENSE.php'   => '<?php echo "not a license";',
-				'harbour/fonts/baloo/LICENSE.phtml' => '<?php echo "not a license";',
-				'harbour/fonts/baloo/COPYING.html'  => '<script>alert(1)</script>',
-				'harbour/fonts/baloo/COPYRIGHT.svg' => '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
-				'harbour/fonts/baloo/OFL.txt.php'   => '<?php echo "not a license";',
-				'harbour/fonts/baloo/OFL-1.1.txt'   => 'Another name',
-				'harbour/fonts/cabin/LICENSE'       => "Copyright Cabin\nNo extension\n",
-				'harbour/fonts/cabin/COPYING.md'    => "# Copying\n\nMarkdown\n",
+				'harbour/fonts/anchorage/LICENSE.php'   => '<?php echo "not a license";',
+				'harbour/fonts/anchorage/LICENSE.phtml' => '<?php echo "not a license";',
+				'harbour/fonts/anchorage/COPYING.html'  => '<script>alert(1)</script>',
+				'harbour/fonts/anchorage/COPYRIGHT.svg' => '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
+				'harbour/fonts/anchorage/OFL.txt.php'   => '<?php echo "not a license";',
+				'harbour/fonts/anchorage/OFL-1.1.txt'   => 'Another name',
+				'harbour/fonts/capstan/LICENSE'         => "Copyright Capstan\nNo extension\n",
+				'harbour/fonts/capstan/COPYING.md'      => "# Copying\n\nMarkdown\n",
 			)
 		);
 		$saved = Importer::import( $zip, 'harbour.zip', array( 'dry_run' => false ) );
@@ -246,7 +246,7 @@ class ImportTest extends Livery_TestCase {
 		$files = Library::get( $saved['id'] )['files'];
 		$names = array_column( $files, 'name' );
 		sort( $names );
-		$this->assertSame( array( 'COPYING.txt', 'LICENSE.txt', 'OFL.txt', 'OFL.txt', 'baloo-400-normal.woff2', 'cabin-400-normal.woff2' ), $names, 'A license named .md is a text too, kept as .txt.' );
+		$this->assertSame( array( 'COPYING.txt', 'LICENSE.txt', 'OFL.txt', 'OFL.txt', 'anchorage-400-normal.woff2', 'capstan-400-normal.woff2' ), $names, 'A license named .md is a text too, kept as .txt.' );
 		foreach ( $files as $file ) {
 			$this->assertMatchesRegularExpression( '/\.(woff2|txt)$/', $file['stored'] );
 		}
@@ -324,7 +324,7 @@ class ImportTest extends Livery_TestCase {
 		switch_to_blog( self::$ipsum_site );
 		$files = json_decode( (string) get_post_meta( $saved['id'], Library::META_FILES, true ), true );
 		foreach ( $files as $i => $file ) {
-			if ( 'license' === $file['kind'] && 'baloo' === $file['family'] ) {
+			if ( 'license' === $file['kind'] && 'anchorage' === $file['family'] ) {
 				$old = substr( $file['stored'], 0, -4 ) . '.php';
 				rename( $folder . '/' . $file['stored'], $folder . '/' . $old );
 				$files[ $i ]['stored'] = $old;

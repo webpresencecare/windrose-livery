@@ -145,17 +145,17 @@ abstract class Livery_TestCase extends WP_UnitTestCase {
 				'color' => array(
 					'palette' => array(
 						array(
-							'color' => '#fff7f5',
+							'color' => '#fbf6ef',
 							'name'  => 'Cream',
 							'slug'  => 'base',
 						),
 						array(
-							'color' => '#032649',
+							'color' => '#1c2b3a',
 							'name'  => 'Navy',
 							'slug'  => 'contrast',
 						),
 						array(
-							'color' => '#a12700',
+							'color' => '#8c2f1b',
 							'name'  => 'Dark red',
 							'slug'  => 'accent-1',
 						),
@@ -163,9 +163,9 @@ abstract class Livery_TestCase extends WP_UnitTestCase {
 				),
 			),
 			'styles'   => array(
-				'typography' => array( 'fontFamily' => 'var:preset|font-family|cabin' ),
+				'typography' => array( 'fontFamily' => 'var:preset|font-family|capstan' ),
 				'elements'   => array(
-					'heading' => array( 'typography' => array( 'fontFamily' => 'var:preset|font-family|baloo' ) ),
+					'heading' => array( 'typography' => array( 'fontFamily' => 'var:preset|font-family|anchorage' ) ),
 					'button'  => array( 'border' => array( 'radius' => '100px' ) ),
 				),
 			),
@@ -181,28 +181,28 @@ abstract class Livery_TestCase extends WP_UnitTestCase {
 		return array(
 			'fontFamilies' => array(
 				array(
-					'name'       => 'Baloo',
-					'slug'       => 'baloo',
-					'fontFamily' => 'Baloo, system-ui, sans-serif',
+					'name'       => 'Anchorage',
+					'slug'       => 'anchorage',
+					'fontFamily' => 'Anchorage, system-ui, sans-serif',
 					'fontFace'   => array(
 						array(
-							'fontFamily' => 'Baloo',
+							'fontFamily' => 'Anchorage',
 							'fontStyle'  => 'normal',
 							'fontWeight' => '400',
-							'src'        => array( 'fonts/baloo/baloo-400-normal.woff2' ),
+							'src'        => array( 'fonts/anchorage/anchorage-400-normal.woff2' ),
 						),
 					),
 				),
 				array(
-					'name'       => 'Cabin',
-					'slug'       => 'cabin',
-					'fontFamily' => 'Cabin, system-ui, sans-serif',
+					'name'       => 'Capstan',
+					'slug'       => 'capstan',
+					'fontFamily' => 'Capstan, system-ui, sans-serif',
 					'fontFace'   => array(
 						array(
-							'fontFamily' => 'Cabin',
+							'fontFamily' => 'Capstan',
 							'fontStyle'  => 'normal',
 							'fontWeight' => '400',
-							'src'        => array( 'fonts/cabin/cabin-400-normal.woff2' ),
+							'src'        => array( 'fonts/capstan/capstan-400-normal.woff2' ),
 						),
 					),
 				),
@@ -217,12 +217,12 @@ abstract class Livery_TestCase extends WP_UnitTestCase {
 	 */
 	protected function brand_zip( array $variation = array(), array $extra = array(), ?array $fonts = null ): string {
 		$files = array(
-			'harbour/harbour.json'                       => (string) wp_json_encode( array() === $variation ? $this->brand() : $variation ),
-			'harbour/fonts.json'                         => (string) wp_json_encode( $fonts ?? $this->brand_fonts() ),
-			'harbour/fonts/baloo/baloo-400-normal.woff2' => $this->woff2( 'baloo' ),
-			'harbour/fonts/baloo/OFL.txt'                => "Copyright Baloo\nSIL Open Font License 1.1\n",
-			'harbour/fonts/cabin/cabin-400-normal.woff2' => $this->woff2( 'cabin' ),
-			'harbour/fonts/cabin/OFL.txt'                => "Copyright Cabin\nSIL Open Font License 1.1\n",
+			'harbour/harbour.json'            => (string) wp_json_encode( array() === $variation ? $this->brand() : $variation ),
+			'harbour/fonts.json'              => (string) wp_json_encode( $fonts ?? $this->brand_fonts() ),
+			'harbour/fonts/anchorage/anchorage-400-normal.woff2' => $this->woff2( 'anchorage' ),
+			'harbour/fonts/anchorage/OFL.txt' => "Copyright Anchorage\nSIL Open Font License 1.1\n",
+			'harbour/fonts/capstan/capstan-400-normal.woff2' => $this->woff2( 'capstan' ),
+			'harbour/fonts/capstan/OFL.txt'   => "Copyright Capstan\nSIL Open Font License 1.1\n",
 		);
 		return $this->zip( array_merge( $files, $extra ) );
 	}

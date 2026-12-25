@@ -61,7 +61,7 @@ class UpgradeTest extends Livery_TestCase {
 					static function () use ( $saved, $folder, $ending, &$old ): void {
 						$files = json_decode( (string) get_post_meta( $saved['id'], Library::META_FILES, true ), true );
 						foreach ( $files as $i => $file ) {
-							if ( 'license' === $file['kind'] && 'baloo' === $file['family'] ) {
+							if ( 'license' === $file['kind'] && 'anchorage' === $file['family'] ) {
 								$old = substr( $file['stored'], 0, -4 ) . $ending;
 								rename( $folder . '/' . $file['stored'], $folder . '/' . $old );
 								$files[ $i ]['stored'] = $old;
@@ -149,8 +149,8 @@ class UpgradeTest extends Livery_TestCase {
 			$this->temp[] = $zip;
 			$this->assertIsString( $zip, 'The style still exports.' );
 		}
-		$license = array_values( array_filter( Library::with_scope( self::$ipsum_site, static fn() => Library::get( $own['id'] ) )['files'], static fn( array $file ): bool => 'license' === $file['kind'] && 'baloo' === $file['family'] ) )[0];
-		$this->assertSame( "Copyright Baloo\nSIL Open Font License 1.1\n", Library::with_scope( self::$ipsum_site, static fn() => Fonts::read( $license['stored'] ) ) );
+		$license = array_values( array_filter( Library::with_scope( self::$ipsum_site, static fn() => Library::get( $own['id'] ) )['files'], static fn( array $file ): bool => 'license' === $file['kind'] && 'anchorage' === $file['family'] ) )[0];
+		$this->assertSame( "Copyright Anchorage\nSIL Open Font License 1.1\n", Library::with_scope( self::$ipsum_site, static fn() => Fonts::read( $license['stored'] ) ) );
 		$report = get_site_option( Upgrade::REPORT );
 		$this->assertSame( 2, $report['kept'] );
 		$this->assertCount( 2, $report['removed'] );

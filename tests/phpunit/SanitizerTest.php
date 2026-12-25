@@ -35,8 +35,8 @@ class SanitizerTest extends Livery_TestCase {
 		$this->assertSame( $raw['settings']['custom'], $clean['data']['settings']['custom'] );
 		$this->assertSame( $raw['styles'], $clean['data']['styles'], 'Preset references stay as written (var:preset|...).' );
 		$families = $clean['data']['settings']['typography']['fontFamilies'];
-		$this->assertSame( 'windrose-livery:0123456789abcdef-baloo-400-normal.woff2', $families[0]['fontFace'][0]['src'][0] );
-		$this->assertSame( 'Cabin, system-ui, sans-serif', $families[1]['fontFamily'] );
+		$this->assertSame( 'windrose-livery:0123456789abcdef-anchorage-400-normal.woff2', $families[0]['fontFace'][0]['src'][0] );
+		$this->assertSame( 'Capstan, system-ui, sans-serif', $families[1]['fontFamily'] );
 	}
 
 	public function test_unknown_keys_files_and_unsafe_values_are_left_out_and_reported(): void {
@@ -312,7 +312,7 @@ class SanitizerTest extends Livery_TestCase {
 				'slug'     => 'blue-purple',
 			),
 			array(
-				'gradient' => 'radial-gradient(circle at 20% 30%, var(--wp--preset--color--base) 0%, #032649 100%)',
+				'gradient' => 'radial-gradient(circle at 20% 30%, var(--wp--preset--color--base) 0%, #1c2b3a 100%)',
 				'name'     => 'Glow',
 				'slug'     => 'glow',
 			),
@@ -332,7 +332,7 @@ class SanitizerTest extends Livery_TestCase {
 			'color'      => array(
 				'background' => 'var(--wp--preset--color--base)',
 				'text'       => 'var:preset|color|contrast',
-				'gradient'   => 'linear-gradient(to right, #fff7f5 0%, #a12700 100%)',
+				'gradient'   => 'linear-gradient(to right, #fbf6ef 0%, #8c2f1b 100%)',
 			),
 			'typography' => array(
 				'fontFamily' => '"Helvetica Neue", \'Segoe UI\', Arial, sans-serif',
@@ -366,7 +366,7 @@ class SanitizerTest extends Livery_TestCase {
 		$this->assertSame( $raw['settings']['color']['gradients'], $settings['color']['gradients'] );
 		$this->assertSame( $raw['settings']['shadow'], $settings['shadow'] );
 		$this->assertSame( $raw['settings']['layout'], $settings['layout'] );
-		$this->assertSame( 'Cabin, system-ui, sans-serif', $settings['typography']['fontFamilies'][1]['fontFamily'] );
+		$this->assertSame( 'Capstan, system-ui, sans-serif', $settings['typography']['fontFamilies'][1]['fontFamily'] );
 	}
 
 	public function test_a_preset_is_left_out_for_its_name_or_slug_too(): void {
