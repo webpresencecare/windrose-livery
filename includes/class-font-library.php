@@ -463,7 +463,12 @@ final class Font_Library {
 		// One query for every face's files, not one per face.
 		update_postmeta_cache( array_map( 'intval', $faces ) );
 		foreach ( $faces as $face ) {
-			foreach ( get_post_meta( (int) $face, '_wp_font_face_file', false ) as $file ) {
+			// False for an ID WordPress does not take (0 and below): no files then.
+			$names = get_post_meta( (int) $face, '_wp_font_face_file', false );
+			if ( ! is_array( $names ) ) {
+				continue;
+			}
+			foreach ( $names as $file ) {
 				if ( is_string( $file ) && Fonts::valid_name( $file ) ) {
 					$files[] = $file;
 				}

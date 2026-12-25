@@ -2,6 +2,7 @@
  * Style Mermaid: the app (Livery's screen and the public block share it; config.mode says which).
  */
 import {
+	createInterpolateElement,
 	useCallback,
 	useEffect,
 	useMemo,
@@ -603,16 +604,17 @@ export default function MermaidApp( {
 								className="windrose-livery-mermaid__library"
 								onClick={ seePatterns }
 							>
-								{ __(
-									'See the patterns in this style',
-									'windrose-livery'
-								) }
-								<span className="windrose-livery-mermaid__new">
-									{ __(
-										'(opens in a new tab)',
+								{ createInterpolateElement(
+									__(
+										'See the patterns in this style <span>(opens in a new tab)</span>',
 										'windrose-livery'
-									) }
-								</span>
+									),
+									{
+										span: (
+											<span className="windrose-livery-mermaid__new" />
+										),
+									}
+								) }
 							</Button>
 						) }
 						{ index > 0 && (

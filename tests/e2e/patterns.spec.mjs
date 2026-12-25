@@ -17,7 +17,9 @@ import { test, expect } from '@playwright/test';
 
 const HOST = process.env.WINDROSE_E2E_HOST ?? 'localhost';
 const ADMIN = process.env.WINDROSE_E2E_USER ?? 'admin';
-const WP_PATH = process.env.WINDROSE_E2E_WP_PATH ?? '/var/www/html/web';
+// The WordPress folder for WP-CLI: WINDROSE_E2E_WP_PATH. Without it WP-CLI finds WordPress itself, from the folder the
+// tests run in (or its own configuration).
+const WP_ARGS = process.env.WINDROSE_E2E_WP_PATH ? [ `--path=${ process.env.WINDROSE_E2E_WP_PATH }` ] : [];
 const ROOT = `https://${ HOST }`;
 const SCREEN = '/wp-admin/network/themes.php?page=windrose-livery';
 const SITE = 'patterns-e2e';
@@ -28,17 +30,20 @@ const NIGHT = 'E2E Patterns Night';
 const WORK = '/tmp/windrose-livery-patterns-e2e';
 
 const wpAt = ( slug, ...args ) =>
-	execFileSync( 'wp', [ ...args, `--path=${ WP_PATH }`, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
+	execFileSync( 'wp', [ ...args, ...WP_ARGS, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
 		encoding: 'utf8',
 	} ).trim();
 const wp = ( ...args ) => wpAt( '', ...args );
+let wpFolder = '';
+/** The WordPress folder, no slash at its end: WINDROSE_E2E_WP_PATH, or the one WP-CLI answers. */
+const wpPath = () => ( wpFolder ||= ( process.env.WINDROSE_E2E_WP_PATH || wp( 'eval', 'echo ABSPATH;' ) ).replace( /\/+$/, '' ) );
 
 function deleteSite( slug ) {
 	try {
 		const id = wp( 'site', 'list', '--field=blog_id', `--path__in=/${ slug }/` );
 		if ( /^\d+$/.test( id ) ) {
 			wp( 'site', 'delete', id, '--yes' );
-			rmSync( `${ WP_PATH }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
+			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
 	} catch {}
 }
@@ -293,7 +298,7 @@ test( 'visitor: the theme’s and WordPress’s patterns with sample content onl
 
 test( 'visitor: another plugin\'s public library renders its patterns as one page', async ( { browser, page } ) => {
 	test.setTimeout( 120000 );
-	const dir = `${ WP_PATH }/wp-content/mu-plugins`;
+	const dir = `${ wpPath() }/wp-content/mu-plugins`;
 	const made = ! existsSync( dir );
 	const file = `${ dir }/windrose-livery-e2e-source.php`;
 	mkdirSync( dir, { recursive: true } );

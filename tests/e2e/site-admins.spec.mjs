@@ -13,7 +13,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 const HOST = process.env.WINDROSE_E2E_HOST ?? 'localhost';
-const WP_PATH = process.env.WINDROSE_E2E_WP_PATH ?? '/var/www/html/web';
+// The WordPress folder for WP-CLI: WINDROSE_E2E_WP_PATH. Without it WP-CLI finds WordPress itself, from the folder the
+// tests run in (or its own configuration).
+const WP_ARGS = process.env.WINDROSE_E2E_WP_PATH ? [ `--path=${ process.env.WINDROSE_E2E_WP_PATH }` ] : [];
 const ROOT = `https://${ HOST }`;
 const SITE = 'siteadmin-e2e';
 const USER = 'liverye2esiteadmin';
@@ -23,10 +25,13 @@ const WORK = '/tmp/windrose-livery-siteadmin-e2e';
 const NETWORK_SCREEN = '/wp-admin/network/themes.php?page=windrose-livery';
 
 const wpAt = ( slug, ...args ) =>
-	execFileSync( 'wp', [ ...args, `--path=${ WP_PATH }`, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
+	execFileSync( 'wp', [ ...args, ...WP_ARGS, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
 		encoding: 'utf8',
 	} ).trim();
 const wp = ( ...args ) => wpAt( '', ...args );
+let wpFolder = '';
+/** The WordPress folder, no slash at its end: WINDROSE_E2E_WP_PATH, or the one WP-CLI answers. */
+const wpPath = () => ( wpFolder ||= ( process.env.WINDROSE_E2E_WP_PATH || wp( 'eval', 'echo ABSPATH;' ) ).replace( /\/+$/, '' ) );
 
 let switchBefore = '';
 let siteId = 0;
@@ -40,7 +45,7 @@ function cleanUp() {
 		const id = wp( 'site', 'list', '--field=blog_id', `--path__in=/${ SITE }/` );
 		if ( /^\d+$/.test( id ) ) {
 			wp( 'site', 'delete', id, '--yes' );
-			rmSync( `${ WP_PATH }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
+			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
 	} catch {}
 }
@@ -70,7 +75,7 @@ function makePackage() {
 			],
 		} )
 	);
-	copyFileSync( `${ WP_PATH }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2`, `${ dir }/fonts/besley-own/besley-own.woff2` );
+	copyFileSync( `${ wpPath() }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2`, `${ dir }/fonts/besley-own/besley-own.woff2` );
 	writeFileSync( `${ dir }/fonts/besley-own/OFL.txt`, 'SIL Open Font License 1.1 (test copy)\n' );
 	const zip = `${ WORK }/e2e-site-own.zip`;
 	execFileSync( 'zip', [ '-qr', zip, 'e2e-site-own' ], { cwd: `${ WORK }/pkg` } );

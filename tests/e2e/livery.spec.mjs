@@ -12,7 +12,9 @@ import { test, expect } from '@playwright/test';
 
 const HOST = process.env.WINDROSE_E2E_HOST ?? 'localhost';
 const ADMIN = process.env.WINDROSE_E2E_USER ?? 'admin';
-const WP_PATH = process.env.WINDROSE_E2E_WP_PATH ?? '/var/www/html/web';
+// The WordPress folder for WP-CLI: WINDROSE_E2E_WP_PATH. Without it WP-CLI finds WordPress itself, from the folder the
+// tests run in (or its own configuration).
+const WP_ARGS = process.env.WINDROSE_E2E_WP_PATH ? [ `--path=${ process.env.WINDROSE_E2E_WP_PATH }` ] : [];
 const ROOT = `https://${ HOST }`;
 const SITES = { ipsum: 'livery-e2e', tt5: 'livery-e2e-tt5' };
 const TITLE = 'E2E Harbour';
@@ -21,10 +23,13 @@ const WORK = '/tmp/windrose-livery-e2e';
 const FONT = 'besley-livery.woff2';
 
 const wpAt = ( slug, ...args ) =>
-	execFileSync( 'wp', [ ...args, `--path=${ WP_PATH }`, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
+	execFileSync( 'wp', [ ...args, ...WP_ARGS, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
 		encoding: 'utf8',
 	} ).trim();
 const wp = ( ...args ) => wpAt( '', ...args );
+let wpFolder = '';
+/** The WordPress folder, no slash at its end: WINDROSE_E2E_WP_PATH, or the one WP-CLI answers. */
+const wpPath = () => ( wpFolder ||= ( process.env.WINDROSE_E2E_WP_PATH || wp( 'eval', 'echo ABSPATH;' ) ).replace( /\/+$/, '' ) );
 
 /** Writes the test package: version 1 or 2 differ in their first color. */
 function makePackage( version ) {
@@ -68,7 +73,7 @@ function makePackage( version ) {
 			],
 		} )
 	);
-	copyFileSync( `${ WP_PATH }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2`, `${ dir }/fonts/besley-livery/${ FONT }` );
+	copyFileSync( `${ wpPath() }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2`, `${ dir }/fonts/besley-livery/${ FONT }` );
 	writeFileSync( `${ dir }/fonts/besley-livery/OFL.txt`, 'SIL Open Font License 1.1 (test copy)\n' );
 	const zip = `${ WORK }/e2e-harbour-v${ version }.zip`;
 	rmSync( zip, { force: true } );
@@ -84,40 +89,6 @@ function removeTestVariations() {
 	);
 }
 
-/**
- * DataViews 22 draws its selection checkboxes (`@wordpress/ui` Checkbox) 16px wide with a 24px `::after` click area
- * that axe cannot see, so axe reports them under target-size although people get 24px (checked with real clicks on
- * 2026-11-10). Only those checkboxes are left out of target-size; everything else is still checked. Remove once fixed
- * upstream.
- *
- * @param {import('@playwright/test').Page} page       The page.
- * @param {Array}                           violations axe violations.
- * @return {Promise<Array>} The violations to report.
- */
-async function withoutDataViewsCheckboxes( page, violations ) {
-	const kept = [];
-	for ( const violation of violations ) {
-		if ( 'target-size' !== violation.id ) {
-			kept.push( violation );
-			continue;
-		}
-		const nodes = [];
-		for ( const node of violation.nodes ) {
-			const skipped = await page.evaluate( ( selector ) => {
-				const element = document.querySelector( selector );
-				return !! element && 'checkbox' === element.getAttribute( 'role' ) && !! element.closest( '.dataviews-wrapper' );
-			}, String( node.target[ 0 ] ) );
-			if ( ! skipped ) {
-				nodes.push( node );
-			}
-		}
-		if ( nodes.length ) {
-			kept.push( { ...violation, nodes } );
-		}
-	}
-	return kept;
-}
-
 /** WCAG 2.2 AA checks on part of the page, once animations have ended. */
 async function expectAccessible( page, selector ) {
 	await page.waitForFunction( () => document.getAnimations().every( ( a ) => 'running' !== a.playState ) );
@@ -125,7 +96,7 @@ async function expectAccessible( page, selector ) {
 		.include( selector )
 		.withTags( [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] )
 		.analyze();
-	const violations = await withoutDataViewsCheckboxes( page, results.violations );
+	const violations = results.violations;
 	expect( violations.map( ( v ) => `${ v.id }: ${ v.nodes.map( ( n ) => n.target ).join( ', ' ) }` ) ).toEqual( [] );
 }
 
@@ -203,7 +174,7 @@ test.afterAll( () => {
 	}
 	for ( const id of Object.values( ids ) ) {
 		if ( /^\d+$/.test( id ) ) {
-			rmSync( `${ WP_PATH }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
+			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
 	}
 	removeTestVariations();

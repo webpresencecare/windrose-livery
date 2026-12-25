@@ -15,7 +15,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 const HOST = process.env.WINDROSE_E2E_HOST ?? 'localhost';
-const WP_PATH = process.env.WINDROSE_E2E_WP_PATH ?? '/var/www/html/web';
+// The WordPress folder for WP-CLI: WINDROSE_E2E_WP_PATH. Without it WP-CLI finds WordPress itself, from the folder the
+// tests run in (or its own configuration).
+const WP_ARGS = process.env.WINDROSE_E2E_WP_PATH ? [ `--path=${ process.env.WINDROSE_E2E_WP_PATH }` ] : [];
 const ROOT = `https://${ HOST }`;
 const SCREEN = '/wp-admin/network/themes.php?page=windrose-livery';
 const TITLE = 'E2E Mermaid';
@@ -24,10 +26,13 @@ const WORK = '/tmp/windrose-livery-mermaid-e2e';
 const LIBRARY_FONT = 'E2E Library Serif';
 
 const wpAt = ( slug, ...args ) =>
-	execFileSync( 'wp', [ ...args, `--path=${ WP_PATH }`, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
+	execFileSync( 'wp', [ ...args, ...WP_ARGS, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
 		encoding: 'utf8',
 	} ).trim();
 const wp = ( ...args ) => wpAt( '', ...args );
+let wpFolder = '';
+/** The WordPress folder, no slash at its end: WINDROSE_E2E_WP_PATH, or the one WP-CLI answers. */
+const wpPath = () => ( wpFolder ||= ( process.env.WINDROSE_E2E_WP_PATH || wp( 'eval', 'echo ABSPATH;' ) ).replace( /\/+$/, '' ) );
 const cacheKeys = () => JSON.parse( wp( 'eval', 'echo wp_json_encode( Windrose\\Livery\\Remote_Fonts::keys() );' ) );
 
 /** WCAG 2.2 AA checks on part of the page, once animations have ended (not the preview: a sandboxed picture of the style). */
@@ -68,7 +73,7 @@ let arabicPack = false;
 function installLibraryFont() {
 	wp(
 		'eval',
-		`$dir = wp_get_font_dir(); wp_mkdir_p( $dir['path'] ); copy( '${ WP_PATH }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2', $dir['path'] . '/e2e-library-serif.woff2' );
+		`$dir = wp_get_font_dir(); wp_mkdir_p( $dir['path'] ); copy( '${ wpPath() }/wp-content/themes/ipsum/assets/fonts/besley/besley-var-normal.woff2', $dir['path'] . '/e2e-library-serif.woff2' );
 		$f = wp_insert_post( array( 'post_type' => 'wp_font_family', 'post_status' => 'publish', 'post_title' => '${ LIBRARY_FONT }', 'post_name' => 'e2e-library-serif', 'post_content' => wp_json_encode( array( 'fontFamily' => '"${ LIBRARY_FONT }", serif' ) ) ) );
 		$s = array( 'fontFamily' => '${ LIBRARY_FONT }', 'fontStyle' => 'normal', 'fontWeight' => '400 900', 'src' => $dir['url'] . '/e2e-library-serif.woff2' );
 		$x = wp_insert_post( array( 'post_type' => 'wp_font_face', 'post_status' => 'publish', 'post_parent' => $f, 'post_title' => WP_Font_Utils::get_font_face_slug( $s ), 'post_content' => wp_json_encode( $s ) ) );
@@ -109,7 +114,7 @@ test.afterAll( () => {
 		const id = wp( 'site', 'list', '--field=blog_id', `--path__in=/${ SITE }/` );
 		if ( /^\d+$/.test( id ) ) {
 			wp( 'site', 'delete', id, '--yes' );
-			rmSync( `${ WP_PATH }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
+			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
 	} catch {}
 	rmSync( WORK, { recursive: true, force: true } );

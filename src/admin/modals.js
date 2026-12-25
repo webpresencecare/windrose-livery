@@ -581,14 +581,17 @@ export function ResultsModal( { results, onClose } ) {
 				{ results.map( ( r ) => (
 					<li key={ r.site }>
 						<strong>
-							{ r.name ||
-								sprintf(
-									/* translators: %d: site ID. */
-									__( 'Site %d', 'windrose-livery' ),
-									r.site
-								) }
-							{ ': ' }
-							{ statusText[ r.status ] || r.status }
+							{ sprintf(
+								/* translators: 1: site name, 2: what happened on that site (Applied, Failed...). */
+								__( '%1$s: %2$s', 'windrose-livery' ),
+								r.name ||
+									sprintf(
+										/* translators: %d: site ID. */
+										__( 'Site %d', 'windrose-livery' ),
+										r.site
+									),
+								statusText[ r.status ] || r.status
+							) }
 						</strong>
 						{ r.message && <> { r.message }</> }
 					</li>

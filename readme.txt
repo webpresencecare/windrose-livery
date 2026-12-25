@@ -4,7 +4,7 @@ Tags: style variations, block themes, site editor, fonts, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.9.10
+Stable tag: 0.9.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,10 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes the stored variations (shared and sites' own), each site's record of the variation it uses, each site's Style Mermaid switches and light and dark options, the network switch, the fonts Style Mermaid downloaded (`uploads/windrose-livery/cache/`) and the installed font packs (`uploads/windrose-livery/packs/`). Fonts in the Font Library stay, as ordinary installed fonts: sites that applied a variation load them from there. Twin colours stay in sites' styles as plain colours.
 
 == Changelog ==
+
+= 0.9.11 =
+* A release that needs a newer WordPress or PHP than the site has is not installed: WordPress refuses it where it checks, and the plugin's updater refuses the download in every other case. Each release now says its minimum versions, and Windrose Common 1.5.1 passes them to WordPress with the update offer and the "View details" window. No automatic update is started for such a release.
+* Built with the newest WordPress packages. The table of style variations follows the newest DataViews.
 
 = 0.9.10 =
 * Security: an imported style package can only bring font files and license texts. License texts are read from files named OFL, UFL, LICENSE, LICENCE, COPYING or COPYRIGHT (alone, or with .txt or .md) and are always stored as .txt files; whatever asks, only .woff2, .woff, .ttf, .otf and .txt files are ever written into a fonts folder (import, font packs, fonts from Google Fonts and Bunny Fonts).
