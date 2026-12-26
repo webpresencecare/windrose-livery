@@ -154,7 +154,8 @@ test( 'admin: upload a pack, make a style with its fonts, a Persian font and a s
 test( 'front end: the Persian paragraph uses Vazirmatn, the English text no script font', async ( { browser } ) => {
 	test.setTimeout( 120000 );
 	// A throwaway site on Ipsum with the style applied, and a page in English with one Persian paragraph.
-	wp( 'site', 'create', `--slug=${ SITE }`, '--title=Packs E2E', '--email=packs-e2e@example.com' );
+	// No --email: WP-CLI then gives the site to the first super admin. With an address nobody has, it creates a user.
+	wp( 'site', 'create', `--slug=${ SITE }`, '--title=Packs E2E' );
 	siteId = wp( 'site', 'list', '--field=blog_id', `--path__in=/${ SITE }/` );
 	wpAt( SITE, 'theme', 'activate', 'ipsum' );
 	// Applied as a network administrator: Livery checks the rights on the site.

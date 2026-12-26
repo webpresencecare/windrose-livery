@@ -188,7 +188,7 @@ final class Sanitizer {
 		foreach ( $node as $key => $value ) {
 			$key = (string) $key;
 			if ( 1 !== preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $key ) ) {
-				/* translators: %s: setting. */
+				/* translators: %s: setting or style. */
 				$notes[] = sprintf( __( 'Left out: %s (unknown, or not a safe value).', 'windrose-livery' ), str_replace( '.', ' › ', $path . '.' . $key ) );
 				continue;
 			}
@@ -200,7 +200,7 @@ final class Sanitizer {
 			} elseif ( is_int( $value ) || is_float( $value ) || ( is_string( $value ) && strlen( $value ) <= 500 && 1 === preg_match( '/^[^;{}<>\\\\]*$/', $value ) ) ) {
 				$out[ $key ] = $value;
 			} else {
-				/* translators: %s: setting. */
+				/* translators: %s: setting or style. */
 				$notes[] = sprintf( __( 'Left out: %s (unknown, or not a safe value).', 'windrose-livery' ), str_replace( '.', ' › ', $path . '.' . $key ) );
 			}
 		}

@@ -3,7 +3,9 @@
  *
  * Works on two throwaway sites created here and deleted at the end (one on Ipsum, one on Twenty Twenty-Five), and on
  * a test variation "E2E Harbour" deleted at the end with the font files only it used. Other stored variations are
- * only previewed, never changed.
+ * only previewed, never changed. The sites belong to the network's first super admin (WP-CLI's choice when no address
+ * is given), so no user is created. Twenty Twenty-Five is enabled for the network during the run, and disabled again
+ * at the end unless it was enabled before.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
@@ -141,6 +143,8 @@ async function front( browser, slug ) {
 test.describe.configure( { mode: 'serial' } );
 const ids = {};
 let testFiles = [];
+// True once this run has enabled Twenty Twenty-Five for the network (it was not before): the end disables it again.
+let enabledTt5 = false;
 
 /** Remembers the test variation's stored files, to delete them at the end once no site uses them. */
 function rememberFiles() {
@@ -158,10 +162,14 @@ test.beforeAll( () => {
 		}
 	}
 	removeTestVariations();
-	ids.ipsum = wp( 'site', 'create', `--slug=${ SITES.ipsum }`, '--title=Livery e2e', '--email=livery-e2e@example.com', '--porcelain' );
-	ids.tt5 = wp( 'site', 'create', `--slug=${ SITES.tt5 }`, '--title=Livery e2e TT5', '--email=livery-e2e@example.com', '--porcelain' );
+	// No --email: WP-CLI then gives the sites to the first super admin. With an address nobody has, it creates a user.
+	ids.ipsum = wp( 'site', 'create', `--slug=${ SITES.ipsum }`, '--title=Livery e2e', '--porcelain' );
+	ids.tt5 = wp( 'site', 'create', `--slug=${ SITES.tt5 }`, '--title=Livery e2e TT5', '--porcelain' );
 	wpAt( SITES.ipsum, 'theme', 'activate', 'ipsum', '--quiet' );
+	// WP-CLI's "enabled" column of a theme: no, site, network or "network,site".
+	const tt5Before = wp( 'theme', 'list', '--name=twentytwentyfive', '--field=enabled' ).split( ',' );
 	wp( 'theme', 'enable', 'twentytwentyfive', '--network' );
+	enabledTt5 = ! tt5Before.includes( 'network' );
 	wpAt( SITES.tt5, 'theme', 'activate', 'twentytwentyfive' );
 	rmSync( WORK, { recursive: true, force: true } );
 	makePackage( 1 );
@@ -176,6 +184,9 @@ test.afterAll( () => {
 		if ( /^\d+$/.test( id ) ) {
 			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
+	}
+	if ( enabledTt5 ) {
+		wp( 'theme', 'disable', 'twentytwentyfive', '--network' );
 	}
 	removeTestVariations();
 	if ( testFiles.length ) {

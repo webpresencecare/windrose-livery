@@ -58,7 +58,10 @@ export function Swatches( { palette, max = 9 } ) {
 	if ( ! palette?.length ) {
 		return (
 			<span className="windrose-livery__muted">
-				{ __( 'No colors', 'windrose-livery' ) }
+				{
+					/* translators: Shown in place of the color swatches of a style variation that has no palette. */
+					__( 'No colors', 'windrose-livery' )
+				}
 			</span>
 		);
 	}

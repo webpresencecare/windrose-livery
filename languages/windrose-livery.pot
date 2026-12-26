@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:52:51+01:00\n"
-"Project-Id-Version: Windrose Livery - Style Variations 0.9.13\n"
+"POT-Creation-Date: 2026-12-26T13:26:15+01:00\n"
+"Project-Id-Version: Windrose Livery - Style Variations 0.9.14\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-livery/issues\n"
 "X-Domain: windrose-livery\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -132,7 +132,7 @@ msgstr ""
 
 #: includes/class-applier.php:75
 #: includes/class-applier.php:79
-#: build/admin.js:276
+#: build/admin.js:277
 msgid "You may not change this site’s styles."
 msgstr ""
 
@@ -185,8 +185,8 @@ msgid "Choose a heading font and a text font."
 msgstr ""
 
 #: includes/class-builder.php:472
-#: build/admin.js:253
-#: build/admin.js:255
+#: build/admin.js:254
+#: build/admin.js:256
 #: build/mermaid.js:25
 #: build/mermaid.js:27
 msgid "My style"
@@ -668,13 +668,13 @@ msgid "News"
 msgstr ""
 
 #: includes/class-sample.php:510
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Home"
 msgstr ""
 
 #: includes/class-sample.php:511
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "About"
 msgstr ""
@@ -684,7 +684,7 @@ msgid "Blog"
 msgstr ""
 
 #: includes/class-sample.php:513
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Contact"
 msgstr ""
@@ -713,7 +713,6 @@ msgstr ""
 msgid "Left out: %s (not part of a style variation)."
 msgstr ""
 
-#. translators: %s: setting.
 #. translators: %s: setting or style.
 #: includes/class-sanitizer.php:192
 #: includes/class-sanitizer.php:204
@@ -797,15 +796,15 @@ msgstr[1] ""
 msgid "Dismiss this notice"
 msgstr ""
 
-#. translators: %s: Field label.
-#: build/admin.js:226
-#: build/editor.js:1
+#. translators: Shown in place of the color swatches of a style variation that has no palette.
+#: build/admin.js:227
+#: build/editor.js:2
 msgid "No colors"
 msgstr ""
 
 #. translators: 1: number of colors, 2: their names.
-#: build/admin.js:227
-#: build/editor.js:2
+#: build/admin.js:228
+#: build/editor.js:3
 #, js-format
 msgid "%1$d color: %2$s"
 msgid_plural "%1$d colors: %2$s"
@@ -813,2415 +812,2415 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: font name, 2: number of font files.
-#: build/admin.js:228
-#: build/editor.js:3
+#: build/admin.js:229
+#: build/editor.js:4
 #, js-format
 msgid "%1$s (%2$d file)"
 msgid_plural "%1$s (%2$d files)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:228
-#: build/editor.js:3
+#: build/admin.js:229
+#: build/editor.js:4
 msgid "Theme fonts"
 msgstr ""
 
-#: build/admin.js:228
-#: build/admin.js:253
-#: build/admin.js:275
-#: build/admin.js:288
-#: build/editor.js:3
-#: build/editor.js:9
+#: build/admin.js:229
+#: build/admin.js:254
+#: build/admin.js:276
+#: build/admin.js:289
+#: build/editor.js:4
+#: build/editor.js:10
 #: build/mermaid.js:25
 msgid "Title"
 msgstr ""
 
-#: build/admin.js:228
-#: build/admin.js:288
-#: build/editor.js:3
+#: build/admin.js:229
+#: build/admin.js:289
+#: build/editor.js:4
 msgid "Theme"
 msgstr ""
 
 #. translators: %s: theme name.
-#: build/admin.js:229
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/editor.js:5
 #, js-format
 msgid "%s and its child themes"
 msgstr ""
 
-#: build/admin.js:229
-#: build/admin.js:255
-#: build/admin.js:288
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/admin.js:256
+#: build/admin.js:289
+#: build/editor.js:5
 #: build/mermaid.js:27
 msgid "Colors"
 msgstr ""
 
-#: build/admin.js:229
-#: build/admin.js:255
-#: build/admin.js:266
-#: build/admin.js:288
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/admin.js:256
+#: build/admin.js:267
+#: build/admin.js:289
+#: build/editor.js:5
 #: build/mermaid.js:27
 msgid "Fonts"
 msgstr ""
 
-#: build/admin.js:229
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/editor.js:5
 msgid "Custom CSS"
 msgstr ""
 
-#: build/admin.js:229
-#: build/admin.js:288
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/admin.js:289
+#: build/editor.js:5
 msgid "Yes"
 msgstr ""
 
-#: build/admin.js:229
-#: build/admin.js:251
-#: build/admin.js:288
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/admin.js:252
+#: build/admin.js:289
+#: build/editor.js:5
 #: build/mermaid.js:23
 msgid "None"
 msgstr ""
 
-#: build/admin.js:229
-#: build/editor.js:4
+#: build/admin.js:230
+#: build/editor.js:5
 msgid "Some parts were left out:"
 msgstr ""
 
 #. translators: %s: color name.
-#: build/admin.js:230
-#: build/editor.js:6
+#: build/admin.js:231
+#: build/editor.js:7
 #: build/mermaid.js:2
 #, js-format
 msgid "Dark: %s"
 msgstr ""
 
 #. translators: %s: color name.
-#: build/admin.js:231
-#: build/editor.js:7
+#: build/admin.js:232
+#: build/editor.js:8
 #: build/mermaid.js:3
 #, js-format
 msgid "Light: %s"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Cyrillic and Greek"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Arabic (also Persian, Urdu)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Hebrew"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Devanagari (Hindi, Marathi, Nepali)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Thai"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Bengali"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Tamil"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Gujarati"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Gurmukhi (Punjabi)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Georgian"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Armenian"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Ethiopic (Amharic, Tigrinya)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Chinese (Simplified)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Chinese (Traditional)"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Japanese"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Korean"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Persian"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Urdu"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "The patterns could not be shown."
 msgstr ""
 
-#: build/admin.js:231
-#: build/admin.js:275
+#: build/admin.js:232
+#: build/admin.js:276
 #: build/mermaid.js:3
 msgid "Site"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Style"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "Category"
 msgstr ""
 
-#: build/admin.js:231
+#: build/admin.js:232
 #: build/mermaid.js:3
 msgid "All patterns"
 msgstr ""
 
 #. translators: 1: category name, 2: number of patterns.
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 #, js-format
 msgid "%1$s (%2$d)"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Go to a pattern"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Sample content"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "What visitors see: sample text, menu and posts instead of this site’s."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "The patterns of the Ipsum theme and of WordPress, with sample content: what a site shows with this style before adding its own."
 msgstr ""
 
-#: build/admin.js:232
-#: build/admin.js:264
+#: build/admin.js:233
+#: build/admin.js:265
 #: build/mermaid.js:4
 msgid "Patterns"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Patterns in the chosen style"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Patterns show on a site that uses the Ipsum theme or one of its child themes, at this address. No site here does."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Patterns show on a site that uses the theme this style was made for (or a child theme), at this address. No site here does."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "The style you are making"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Harbour Lights"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Sample menu"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A heading for your page"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "This is body text. It shows how paragraphs read with these fonts and colors,"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "with a link"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "and some more words to fill the line."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Get started"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Learn more"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A second-level heading"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "January 1, 2026"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A card"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Text on Surface, as in cards, quotes and code."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A quotation stands out from the text around it."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Someone wise"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A first item"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A second item"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A third item"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A caption under a picture (here a gradient)"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A pullquote, for words worth repeating."
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Someone quoted"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "A cover with text over it"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Preview"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "What the preview shows"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Sample page"
 msgstr ""
 
-#: build/admin.js:232
-#: build/admin.js:264
+#: build/admin.js:233
+#: build/admin.js:265
 #: build/mermaid.js:4
 msgid "Dark/light switch"
 msgstr ""
 
-#: build/admin.js:232
-#: build/admin.js:253
-#: build/admin.js:264
+#: build/admin.js:233
+#: build/admin.js:254
+#: build/admin.js:265
 #: build/mermaid.js:4
 #: build/mermaid.js:25
 msgid "Wide"
 msgstr ""
 
-#: build/admin.js:232
-#: build/admin.js:264
+#: build/admin.js:233
+#: build/admin.js:265
 #: build/mermaid.js:4
 msgid "Phone"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Preview of the style"
 msgstr ""
 
-#: build/admin.js:232
+#: build/admin.js:233
 #: build/mermaid.js:4
 msgid "Start from a ready style, then change its fonts, colors, typography, layout and blocks. The preview shows each change."
 msgstr ""
 
 #. translators: 1: heading font, 2: text font.
-#: build/admin.js:233
-#: build/admin.js:241
+#: build/admin.js:234
+#: build/admin.js:242
 #: build/mermaid.js:5
 #: build/mermaid.js:13
 #, js-format
 msgid "%1$s and %2$s"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Sans serif"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Serif"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Display"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Monospace"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "From Google Fonts or Bunny Fonts"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "In the Font Library"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Search fonts"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Kind"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "All kinds"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Font Library"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "No font found."
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Get a font from Google Fonts or Bunny Fonts"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "This website downloads the font once and serves it itself: visitors’ browsers never contact Google or Bunny. Find names on https://fonts.google.com or https://fonts.bunny.net."
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "From"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Font name or address"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "For example “Merriweather”, or the address of the font’s page, such as https://fonts.bunny.net/family/merriweather or https://fonts.google.com/specimen/Merriweather (an address chooses its service)."
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Weights"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Italic too"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Kind of font"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Guess"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Use it for"
 msgstr ""
 
-#: build/admin.js:233
-#: build/admin.js:249
+#: build/admin.js:234
+#: build/admin.js:250
 #: build/mermaid.js:5
 #: build/mermaid.js:21
 msgid "Headings"
 msgstr ""
 
-#: build/admin.js:233
-#: build/admin.js:249
-#: build/admin.js:251
+#: build/admin.js:234
+#: build/admin.js:250
+#: build/admin.js:252
 #: build/mermaid.js:5
 #: build/mermaid.js:21
 #: build/mermaid.js:23
 msgid "Text"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Headings and text"
 msgstr ""
 
-#: build/admin.js:233
+#: build/admin.js:234
 #: build/mermaid.js:5
 msgid "Only add it to the lists"
 msgstr ""
 
 #. translators: 1: font name, 2: Google Fonts or Bunny Fonts.
-#: build/admin.js:234
+#: build/admin.js:235
 #: build/mermaid.js:6
 #, js-format
 msgid "%1$s (from %2$s) is now the heading font."
 msgstr ""
 
 #. translators: 1: font name, 2: Google Fonts or Bunny Fonts.
-#: build/admin.js:235
+#: build/admin.js:236
 #: build/mermaid.js:7
 #, js-format
 msgid "%1$s (from %2$s) is now the text font."
 msgstr ""
 
 #. translators: 1: font name, 2: Google Fonts or Bunny Fonts.
-#: build/admin.js:236
+#: build/admin.js:237
 #: build/mermaid.js:8
 #, js-format
 msgid "%1$s (from %2$s) is now the heading and text font."
 msgstr ""
 
 #. translators: 1: font name, 2: Google Fonts or Bunny Fonts.
-#: build/admin.js:237
+#: build/admin.js:238
 #: build/mermaid.js:9
 #, js-format
 msgid "%1$s (from %2$s) is ready: choose it in the lists above, under the kind “From Google Fonts or Bunny Fonts”."
 msgstr ""
 
-#: build/admin.js:237
+#: build/admin.js:238
 #: build/mermaid.js:9
 msgid "Get the font"
 msgstr ""
 
-#: build/admin.js:237
+#: build/admin.js:238
 #: build/mermaid.js:9
 msgid "Not available here: its font pack is not installed."
 msgstr ""
 
 #. translators: 1: script name, 2: size.
-#: build/admin.js:238
+#: build/admin.js:239
 #: build/mermaid.js:10
 #, js-format
 msgid "Install the font pack for %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: size in megabytes.
-#: build/admin.js:239
-#: build/admin.js:268
+#: build/admin.js:240
+#: build/admin.js:269
 #: build/mermaid.js:11
 #, js-format
 msgid "%s MB"
 msgstr ""
 
 #. translators: %s: size in kilobytes.
-#: build/admin.js:240
-#: build/admin.js:269
+#: build/admin.js:241
+#: build/admin.js:270
 #: build/mermaid.js:12
 #, js-format
 msgid "%s KB"
 msgstr ""
 
-#: build/admin.js:240
+#: build/admin.js:241
 #: build/mermaid.js:12
 msgid "Heading and text fonts"
 msgstr ""
 
-#: build/admin.js:241
+#: build/admin.js:242
 #: build/mermaid.js:13
 msgid "Size next to Latin text"
 msgstr ""
 
-#: build/admin.js:241
+#: build/admin.js:242
 #: build/mermaid.js:13
 msgid "In percent: some scripts look small next to Latin letters of the same size. Applies wherever these fonts are used."
 msgstr ""
 
 #. translators: %s: language name.
-#: build/admin.js:242
+#: build/admin.js:243
 #: build/mermaid.js:14
 #, js-format
 msgid "Font for %s"
 msgstr ""
 
-#: build/admin.js:242
+#: build/admin.js:243
 #: build/mermaid.js:14
 msgid "Used only on pages (and parts of pages) in that language."
 msgstr ""
 
-#: build/admin.js:242
+#: build/admin.js:243
 #: build/mermaid.js:14
 msgid "The pair above"
 msgstr ""
 
 #. translators: 1: font name, 2: font used instead.
-#: build/admin.js:243
+#: build/admin.js:244
 #: build/mermaid.js:15
 #, js-format
 msgid "This style was made with %1$s, which is not in this plugin: %2$s is used instead. You can get %1$s from Google Fonts or Bunny Fonts below."
 msgstr ""
 
 #. translators: 1: font name, 2: font used instead.
-#: build/admin.js:244
+#: build/admin.js:245
 #: build/mermaid.js:16
 #, js-format
 msgid "This style was made with %1$s, which is not in this plugin: %2$s is used instead."
 msgstr ""
 
 #. translators: %s: font name.
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 #, js-format
 msgid "Install %s in the Site Editor’s Font Library, then pick it here."
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Pairs from the ready styles"
 msgstr ""
 
-#: build/admin.js:245
-#: build/admin.js:252
+#: build/admin.js:246
+#: build/admin.js:253
 #: build/mermaid.js:17
 #: build/mermaid.js:24
 msgid "Heading font"
 msgstr ""
 
-#: build/admin.js:245
-#: build/admin.js:252
+#: build/admin.js:246
+#: build/admin.js:253
 #: build/mermaid.js:17
 #: build/mermaid.js:24
 msgid "Text font"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "More fonts: install them in the Site Editor (Styles, Typography, Fonts, Install Fonts or Upload); they then appear here under \"In the Font Library\"."
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Fonts in the Site Editor"
 msgstr ""
 
-#: build/admin.js:245
-#: build/admin.js:252
+#: build/admin.js:246
+#: build/admin.js:253
 #: build/mermaid.js:17
 #: build/mermaid.js:24
 msgid "Labels font"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Menus, buttons, dates, categories, pagination and quote sources."
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Manrope (as in Ipsum)"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "The heading font"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "The text font"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Other scripts"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "One style can serve every language: each letter comes from the first font of the list that has it, and a browser downloads a script’s font only when a page holds that script."
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Get script fonts without a pack from"
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "Install a font pack for a script below (or on Livery’s screen, Font packs)."
 msgstr ""
 
-#: build/admin.js:245
+#: build/admin.js:246
 #: build/mermaid.js:17
 msgid "This site offers no fonts for other scripts here: other scripts use the visitor’s own fonts."
 msgstr ""
 
 #. translators: %s: list of scripts.
-#: build/admin.js:246
+#: build/admin.js:247
 #: build/mermaid.js:18
 #, js-format
 msgid "%s use the visitor’s own fonts (every current computer and phone has them)."
 msgstr ""
 
 #. translators: 1: color name, 2: color value.
-#: build/admin.js:247
+#: build/admin.js:248
 #: build/mermaid.js:19
 #, js-format
 msgid "Change %1$s (%2$s)"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Text on Base"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Text on Surface"
 msgstr ""
 
-#: build/admin.js:247
-#: build/admin.js:249
-#: build/admin.js:251
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/admin.js:250
+#: build/admin.js:252
+#: build/editor.js:8
 #: build/mermaid.js:19
 #: build/mermaid.js:21
 #: build/mermaid.js:23
 msgid "Links"
 msgstr ""
 
-#: build/admin.js:247
-#: build/admin.js:249
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/admin.js:250
+#: build/editor.js:8
 #: build/mermaid.js:19
 #: build/mermaid.js:21
 msgid "Links on hover"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Headings (large text)"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Button text"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Button text on hover"
 msgstr ""
 
-#: build/admin.js:247
-#: build/admin.js:249
-#: build/admin.js:252
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/admin.js:250
+#: build/admin.js:253
+#: build/editor.js:8
 #: build/mermaid.js:19
 #: build/mermaid.js:21
 #: build/mermaid.js:24
 msgid "Captions"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Accent as text on Base"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Base on Accent"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "Base on Strong Contrast"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "passes"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "decoration only"
 msgstr ""
 
-#: build/admin.js:247
-#: build/editor.js:7
+#: build/admin.js:248
+#: build/editor.js:8
 #: build/mermaid.js:19
 msgid "too low"
 msgstr ""
 
 #. translators: 1: contrast ratio, 2: minimum ratio, 3: passes, too low...
-#: build/admin.js:248
-#: build/editor.js:8
+#: build/admin.js:249
+#: build/editor.js:9
 #: build/mermaid.js:20
 #, js-format
 msgid "%1$s:1 (needs %2$s:1), %3$s"
 msgstr ""
 
-#: build/admin.js:248
-#: build/editor.js:8
+#: build/admin.js:249
+#: build/editor.js:9
 #: build/mermaid.js:20
 msgid "Fix"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Base"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
-#: build/admin.js:253
+#: build/admin.js:249
+#: build/admin.js:252
+#: build/admin.js:254
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 #: build/mermaid.js:25
 msgid "Contrast"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
+#: build/admin.js:249
+#: build/admin.js:252
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 msgid "Accent"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
+#: build/admin.js:249
+#: build/admin.js:252
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 msgid "Strong Contrast"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
+#: build/admin.js:249
+#: build/admin.js:252
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 msgid "Surface"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
+#: build/admin.js:249
+#: build/admin.js:252
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 msgid "Border"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Calm"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Warm"
 msgstr ""
 
-#: build/admin.js:248
-#: build/admin.js:251
+#: build/admin.js:249
+#: build/admin.js:252
 #: build/mermaid.js:20
 #: build/mermaid.js:23
 msgid "Bold"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Dark"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "High contrast"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Ready style"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Ipsum"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Your library"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Mood"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Filter by accent color"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "the accent to filter by"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Reset filter"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Moods from this accent"
 msgstr ""
 
-#: build/admin.js:248
+#: build/admin.js:249
 #: build/mermaid.js:20
 msgid "Moods from the current accent"
 msgstr ""
 
 #. translators: %d: number of palettes.
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 #, js-format
 msgid "Palettes with a similar accent (%d)"
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "All palettes"
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "No palette has an accent like this one: the moods above are made from it."
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "Background"
 msgstr ""
 
-#: build/admin.js:249
-#: build/admin.js:252
+#: build/admin.js:250
 #: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:21
 #: build/mermaid.js:24
 #: build/mermaid.js:25
 msgid "Theme default"
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "This style has its own gradients."
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "Ipsum’s gradients, made from the palette: they follow your colors."
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "Name"
 msgstr ""
 
-#: build/admin.js:249
+#: build/admin.js:250
 #: build/mermaid.js:21
 msgid "Edit"
 msgstr ""
 
-#: build/admin.js:249
 #: build/admin.js:250
-#: build/admin.js:274
+#: build/admin.js:251
+#: build/admin.js:275
 #: build/mermaid.js:21
 #: build/mermaid.js:22
 msgid "Remove"
 msgstr ""
 
 #. translators: %d: number.
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 #, js-format
 msgid "Gradient %d"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Add a gradient"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Duotone filter for images"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Duotone"
 msgstr ""
 
-#: build/admin.js:250
-#: build/admin.js:261
-#: build/admin.js:288
+#: build/admin.js:251
+#: build/admin.js:262
+#: build/admin.js:289
 #: build/mermaid.js:22
 msgid "Light and dark"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Add a dark palette: visitors can then switch to it (light and dark switch block), or get it when their browser prefers dark, if the site allows it. This palette stays the default."
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Add a light palette: visitors can then switch to it (light and dark switch block), or get it when their browser prefers light, if the site allows it. This palette stays the default."
 msgstr ""
 
-#: build/admin.js:250
-#: build/editor.js:8
+#: build/admin.js:251
+#: build/editor.js:9
 #: build/mermaid.js:22
 msgid "Add a dark palette"
 msgstr ""
 
-#: build/admin.js:250
-#: build/editor.js:8
+#: build/admin.js:251
+#: build/editor.js:9
 #: build/mermaid.js:22
 msgid "Add a light palette"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Calculate again"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Remove the dark palette"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Remove the light palette"
 msgstr ""
 
-#: build/admin.js:250
-#: build/admin.js:253
-#: build/editor.js:8
+#: build/admin.js:251
+#: build/admin.js:254
+#: build/editor.js:9
 #: build/mermaid.js:22
 #: build/mermaid.js:25
 msgid "Contrast in dark"
 msgstr ""
 
-#: build/admin.js:250
-#: build/admin.js:253
-#: build/editor.js:8
+#: build/admin.js:251
+#: build/admin.js:254
+#: build/editor.js:9
 #: build/mermaid.js:22
 #: build/mermaid.js:25
 msgid "Contrast in light"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Page background"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Body text, links, buttons"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Highlights, free for content"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Hover, strong ink"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Cards, quotes, code"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Lines and borders"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Choose a palette"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Palette"
 msgstr ""
 
-#: build/admin.js:250
+#: build/admin.js:251
 #: build/mermaid.js:22
 msgid "Extra color"
 msgstr ""
 
 #. translators: %d: number.
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 #, js-format
 msgid "Extra %d"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Add a color"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Colors of text, links, headings and captions"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Gradients and duotone"
 msgstr ""
 
-#: build/admin.js:251
 #: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:23
 #: build/mermaid.js:24
 msgid "Buttons"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes buttons and the search button."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset buttons"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Shape"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Square"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Rounded"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Pill"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Fill"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Filled"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Outlined"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Color"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Hover color"
 msgstr ""
 
-#: build/admin.js:251
-#: build/admin.js:266
+#: build/admin.js:252
+#: build/admin.js:267
 #: build/mermaid.js:23
 msgid "Size"
 msgstr ""
 
-#: build/admin.js:251
-#: build/admin.js:253
+#: build/admin.js:252
+#: build/admin.js:254
 #: build/mermaid.js:23
 #: build/mermaid.js:25
 msgid "Small"
 msgstr ""
 
-#: build/admin.js:251
-#: build/admin.js:253
+#: build/admin.js:252
+#: build/admin.js:254
 #: build/mermaid.js:23
 #: build/mermaid.js:25
 msgid "Medium"
 msgstr ""
 
-#: build/admin.js:251
-#: build/admin.js:253
+#: build/admin.js:252
+#: build/admin.js:254
 #: build/mermaid.js:23
 #: build/mermaid.js:25
 msgid "Large"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Corners"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "One choice for images, featured images, covers, quotes, pullquotes and code."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset corners"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Soft"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Round"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Images"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes images and featured images."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset images"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Frame"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Line"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Shadow"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Quotes"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes quotes and pullquotes. Lines: one above and one below, so the same on right-to-left pages."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset quotes"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Look"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Lines"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Plain"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Separator"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes the separator line."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset separator"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Thickness"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Thin"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Thick"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Menu"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes the navigation menu. Its font is the labels font (Fonts step)."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset menu"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Letters"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "As written"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Capitals"
 msgstr ""
 
-#: build/admin.js:251
 #: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:23
 #: build/mermaid.js:24
 msgid "Weight"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Regular"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Space between items"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Code"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Changes code blocks."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Keep the preset code"
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "Each block below keeps its preset look, the one of the style chosen in the Start step, until you untick “Keep the preset…”. Each choice is saved in your style, so the Site Editor (Styles, Blocks) shows it and can change it further."
 msgstr ""
 
-#: build/admin.js:251
+#: build/admin.js:252
 #: build/mermaid.js:23
 msgid "All headings"
 msgstr ""
 
 #. translators: %d: heading level.
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 #, js-format
 msgid "Heading %d"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Part of the page"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Font"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Code font (JetBrains Mono)"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Line height"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "A number, for example 1.5. Empty: the theme’s."
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Letter spacing"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Letter case"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "As typed"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Uppercase"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Lowercase"
 msgstr ""
 
-#: build/admin.js:252
+#: build/admin.js:253
 #: build/mermaid.js:24
 msgid "Capitalize"
 msgstr ""
 
 #. translators: %s: what the width is for.
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 #, js-format
 msgid "%s, any value"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Text width"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Narrow"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Wide width"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Spacing scale"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "All of Ipsum’s spacing sizes, smaller or larger: patterns keep their proportions."
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Compact"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "As Ipsum"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Airy"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Space between blocks"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Page padding"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Description (optional)"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Some colors do not reach WCAG 2.2 AA. You can still save, but visitors may find the text hard to read: use Fix."
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Some colors do not reach WCAG 2.2 AA yet: use Fix, then download."
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "A style variation with this title exists for Ipsum: replace it (as a new version)"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Add and use on this site"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Add to this site’s styles"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Add to the library"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "Download"
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "The download is a zip for Windrose Livery (Import), made for the Ipsum theme and its child themes. Its fonts come with their licenses."
 msgstr ""
 
-#: build/admin.js:253
+#: build/admin.js:254
 #: build/mermaid.js:25
 msgid "The font pack is installed."
 msgstr ""
 
 #. translators: 1: color name, 2: new color value.
-#: build/admin.js:254
 #: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:26
 #: build/mermaid.js:27
 #, js-format
 msgid "%1$s changed to %2$s."
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Start"
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Typography"
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Layout"
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Blocks"
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Finish"
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Style Mermaid makes styles for the Ipsum theme, which is not installed here: the preview cannot work until it is."
 msgstr ""
 
-#: build/admin.js:255
+#: build/admin.js:256
 #: build/mermaid.js:27
 msgid "Steps"
 msgstr ""
 
-#: build/admin.js:255
-#: build/admin.js:264
+#: build/admin.js:256
+#: build/admin.js:265
 #: build/mermaid.js:27
 msgid "Back to the list"
 msgstr ""
 
 #. translators: %s: style name.
-#: build/admin.js:256
+#: build/admin.js:257
 #: build/mermaid.js:28
 #, js-format
 msgid "%s chosen. The preview is updated."
 msgstr ""
 
-#: build/admin.js:256
+#: build/admin.js:257
 #: build/mermaid.js:28
 msgid "Dark palette added. Its colors are checked for contrast."
 msgstr ""
 
-#: build/admin.js:256
+#: build/admin.js:257
 #: build/mermaid.js:28
 msgid "Light palette added. Its colors are checked for contrast."
 msgstr ""
 
-#: build/admin.js:256
+#: build/admin.js:257
 #: build/mermaid.js:28
 msgid "The other palette is removed."
 msgstr ""
 
 #. translators: %s: palette name.
-#: build/admin.js:257
+#: build/admin.js:258
 #: build/mermaid.js:29
 #, js-format
 msgid "Palette %s applied."
 msgstr ""
 
-#: build/admin.js:257
+#: build/admin.js:258
 #: build/mermaid.js:29
 msgid "The download failed."
 msgstr ""
 
 #. translators: %s: file name.
-#: build/admin.js:258
+#: build/admin.js:259
 #: build/mermaid.js:30
 #, js-format
 msgid "%s downloaded. Import it in Windrose Livery (Style variations, Import)."
 msgstr ""
 
 #. translators: 1: variation title, 2: version.
-#: build/admin.js:259
+#: build/admin.js:260
 #: build/mermaid.js:31
 #, js-format
 msgid "%1$s added to the library (version %2$d). Sites on Ipsum or its child themes see it in the Site Editor, Styles, Browse styles."
 msgstr ""
 
 #. translators: %s: variation title.
-#: build/admin.js:260
+#: build/admin.js:261
 #: build/mermaid.js:32
 #, js-format
 msgid "%s added to this site’s styles and now used on this site. Change it further in the Site Editor, Styles."
 msgstr ""
 
 #. translators: %s: variation title.
-#: build/admin.js:261
+#: build/admin.js:262
 #: build/mermaid.js:33
 #, js-format
 msgid "%s added to this site’s styles. Pick it in the Site Editor, Styles, Browse styles."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 #: build/mermaid.js:33
 msgid "See the patterns in this style <span>(opens in a new tab)</span>"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 #: build/mermaid.js:33
 msgid "Previous"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 #: build/mermaid.js:33
 msgid "Next"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "This site’s style has dark twin colors: the switch offers dark; its own light colors stay the default."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "This site’s style has light twin colors: the switch offers light; its own dark colors stay the default."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "The style this site uses has no light or dark twin colors yet, so these options do nothing for now. Add them in Style Mermaid (Colors, Light and dark) or in the Site Editor (Options ⋮, Add a dark palette)."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "Show the light and dark switch"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "The block \"Light and dark switch\" shows for visitors, and is placed after the header’s menu (move or remove it in the Site Editor). A visitor’s choice stays in their browser only."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "Follow the visitor’s browser preference"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "Visitors whose device is set to the other scheme get it at once (their own choice with the switch still wins)."
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "Each site’s switches"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "This site’s switches"
 msgstr ""
 
-#: build/admin.js:261
+#: build/admin.js:262
 msgid "Style Mermaid on public pages: the block Style Mermaid lets visitors make a style for Ipsum and download it, with no account. Off by default. Visitors are limited to 20 downloads, 20 new fonts and 600 previews an hour (counted with a hash of their address, kept one hour); the site’s privacy policy guide has a paragraph about it."
 msgstr ""
 
 #. translators: %s: site name.
-#: build/admin.js:262
+#: build/admin.js:263
 #, js-format
 msgid "Style Mermaid for visitors on %s"
 msgstr ""
 
-#: build/admin.js:262
+#: build/admin.js:263
 msgid "Style Mermaid for visitors"
 msgstr ""
 
-#: build/admin.js:262
+#: build/admin.js:263
 msgid "Fonts from Google Fonts and Bunny Fonts for visitors"
 msgstr ""
 
-#: build/admin.js:262
+#: build/admin.js:263
 msgid "Set by the network’s administrators: the network’s server downloads these fonts."
 msgstr ""
 
-#: build/admin.js:262
+#: build/admin.js:263
 msgid "This website downloads a font a visitor chooses, once, and serves it itself: their browser never contacts those services."
 msgstr ""
 
 #. translators: 1: style title, 2: site name.
-#: build/admin.js:263
+#: build/admin.js:264
 #, js-format
 msgid "%1$s (own style of %2$s)"
 msgstr ""
 
 #. translators: %s: style title.
-#: build/admin.js:264
+#: build/admin.js:265
 #, js-format
 msgid "Patterns in %s"
 msgstr ""
 
-#: build/admin.js:264
+#: build/admin.js:265
 msgid "WordPress draws the site’s patterns with the style applied, for this preview only: nothing is saved and the site keeps its own styles. In a site’s Site Editor, Styles shows the same when you pick a style without saving, then open Patterns."
 msgstr ""
 
-#: build/admin.js:264
+#: build/admin.js:265
 msgid "Font packs"
 msgstr ""
 
 #. translators: %s: file name.
-#: build/admin.js:265
+#: build/admin.js:266
 #, js-format
 msgid "%s is installed."
 msgstr ""
 
-#: build/admin.js:265
+#: build/admin.js:266
 msgid "Upload a pack"
 msgstr ""
 
 #. translators: %s: GitHub release of Windrose Livery that carries the font packs, for example v0.9.6.
-#: build/admin.js:266
+#: build/admin.js:267
 #, js-format
 msgid "Fonts for other scripts, installed once on this website and used by Style Mermaid without Google Fonts or Bunny Fonts. Install gets the pack from Livery’s GitHub release %s; or download the pack from that release yourself and upload it. Styles keep their own copies of the fonts they use, so removing a pack changes no style."
 msgstr ""
 
-#: build/admin.js:266
+#: build/admin.js:267
 msgid "Script"
 msgstr ""
 
-#: build/admin.js:266
+#: build/admin.js:267
 msgid "Actions"
 msgstr ""
 
 #. translators: %s: Livery version the pack belongs to.
-#: build/admin.js:267
+#: build/admin.js:268
 #, js-format
 msgid "Installed (version %s)"
 msgstr ""
 
-#: build/admin.js:267
+#: build/admin.js:268
 msgid "Not installed"
-msgstr ""
-
-#. translators: %s: script name.
-#: build/admin.js:270
-#, js-format
-msgid "Install again: the %s pack, from GitHub"
 msgstr ""
 
 #. translators: %s: script name.
 #: build/admin.js:271
 #, js-format
-msgid "Install the %s pack from GitHub"
+msgid "Install again: the %s pack, from GitHub"
 msgstr ""
 
 #. translators: %s: script name.
 #: build/admin.js:272
 #, js-format
-msgid "The %s pack is installed."
-msgstr ""
-
-#: build/admin.js:272
-msgid "Install again"
-msgstr ""
-
-#: build/admin.js:272
-msgid "Install"
+msgid "Install the %s pack from GitHub"
 msgstr ""
 
 #. translators: %s: script name.
 #: build/admin.js:273
 #, js-format
-msgid "Remove the %s pack"
+msgid "The %s pack is installed."
+msgstr ""
+
+#: build/admin.js:273
+msgid "Install again"
+msgstr ""
+
+#: build/admin.js:273
+msgid "Install"
 msgstr ""
 
 #. translators: %s: script name.
 #: build/admin.js:274
 #, js-format
+msgid "Remove the %s pack"
+msgstr ""
+
+#. translators: %s: script name.
+#: build/admin.js:275
+#, js-format
 msgid "The %s pack is removed."
 msgstr ""
 
 #. translators: 1: variation title, 2: new version number.
-#: build/admin.js:275
-#: build/editor.js:5
+#: build/admin.js:276
+#: build/editor.js:6
 #, js-format
 msgid "Replace %1$s (it becomes version %2$d)"
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:5
+#: build/admin.js:276
+#: build/editor.js:6
 msgid "Sites that use it keep the current version until you apply the new one."
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "A style variation file (.json, theme.json shape), or a zip holding one variation file, optionally fonts.json and the font files and licenses they name. Nothing is saved until you confirm."
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "File"
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:9
+#: build/admin.js:276
+#: build/editor.js:10
 msgid "Made for the theme"
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "Guess from the names of its colors, fonts and sizes"
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "The variation shows on this theme and its child themes."
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "Title (optional)"
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "Empty: the title in the file."
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "This file is larger than this server accepts for uploads."
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:9
+#: build/admin.js:276
+#: build/editor.js:10
 msgid "Back"
 msgstr ""
 
-#: build/admin.js:275
-#: build/admin.js:279
-#: build/admin.js:282
-#: build/admin.js:285
-#: build/admin.js:287
-#: build/editor.js:8
+#: build/admin.js:276
+#: build/admin.js:280
+#: build/admin.js:283
+#: build/admin.js:286
+#: build/admin.js:288
 #: build/editor.js:9
+#: build/editor.js:10
 msgid "Cancel"
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:9
+#: build/admin.js:276
+#: build/editor.js:10
 msgid "Check"
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:9
+#: build/admin.js:276
+#: build/editor.js:10
 msgid "Add variation"
 msgstr ""
 
-#: build/admin.js:275
+#: build/admin.js:276
 msgid "The styles the site saved in its Site Editor (colors, fonts, sizes, block styles) become a stored variation. Fonts installed through its Font Library are copied into the library."
 msgstr ""
 
-#: build/admin.js:275
-#: build/editor.js:9
+#: build/admin.js:276
+#: build/editor.js:10
 msgid "Choose the parent theme to offer it on its other child themes too."
 msgstr ""
 
 #. translators: %s: theme name.
-#: build/admin.js:276
+#: build/admin.js:277
 #, js-format
 msgid "Not available: the site uses %s."
 msgstr ""
 
 #. translators: %d: version number.
-#: build/admin.js:277
+#: build/admin.js:278
 #, js-format
 msgid "Uses version %d, changed since: those changes are replaced."
 msgstr ""
 
 #. translators: %d: version number.
-#: build/admin.js:278
+#: build/admin.js:279
 #, js-format
 msgid "Uses version %d."
 msgstr ""
 
-#: build/admin.js:278
+#: build/admin.js:279
 msgid "Uses it, changed since: those changes are replaced."
 msgstr ""
 
-#: build/admin.js:278
+#: build/admin.js:279
 msgid "Uses it already."
 msgstr ""
 
 #. translators: %s: theme name.
-#: build/admin.js:279
+#: build/admin.js:280
 #, js-format
 msgid "Uses %s."
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Each site’s current styles are replaced by this variation. The previous styles stay in the Site Editor, Styles, Revisions."
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Sites"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Tick every available site"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Apply"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Applied"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Applied in part"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Not applied"
 msgstr ""
 
-#: build/admin.js:279
+#: build/admin.js:280
 msgid "Failed"
 msgstr ""
 
 #. translators: 1: site name, 2: what happened on that site (Applied, Failed...).
-#: build/admin.js:280
+#: build/admin.js:281
 #, js-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %d: site ID.
-#: build/admin.js:281
+#: build/admin.js:282
 #, js-format
 msgid "Site %d"
 msgstr ""
 
-#: build/admin.js:281
-#: build/editor.js:9
+#: build/admin.js:282
+#: build/editor.js:10
 msgid "Done"
-msgstr ""
-
-#. translators: %s: variation title.
-#: build/admin.js:282
-#, js-format
-msgid "Delete %s? It disappears from the Site Editor. Sites that use it keep their styles (they hold a copy), and font files a site still uses stay."
-msgstr ""
-
-#: build/admin.js:282
-msgid "Livery can no longer offer those sites a new version of it."
-msgstr ""
-
-#: build/admin.js:282
-#: build/admin.js:286
-#: build/admin.js:287
-#: build/admin.js:288
-msgid "Delete"
-msgstr ""
-
-#: build/admin.js:282
-msgid "Site administrators"
-msgstr ""
-
-#: build/admin.js:282
-msgid "Site administrators may use Livery on their own site"
-msgstr ""
-
-#: build/admin.js:282
-msgid "Off by default. When on, each site’s administrators get Appearance, Style variations: Style Mermaid, import, export and delete of their site’s own styles, \"Save styles as a variation\" in their Site Editor, and their site’s switches. Their styles stay on their site, with their fonts in their site’s Font Library; you can copy one into the shared library below. The shared library and font packs stay yours."
-msgstr ""
-
-#: build/admin.js:282
-msgid "Site administrators now find Appearance, Style variations on their own site."
-msgstr ""
-
-#: build/admin.js:282
-msgid "Site administrators no longer see Livery’s screen. Their sites’ own styles stay and keep working."
 msgstr ""
 
 #. translators: %s: variation title.
 #: build/admin.js:283
 #, js-format
+msgid "Delete %s? It disappears from the Site Editor. Sites that use it keep their styles (they hold a copy), and font files a site still uses stay."
+msgstr ""
+
+#: build/admin.js:283
+msgid "Livery can no longer offer those sites a new version of it."
+msgstr ""
+
+#: build/admin.js:283
+#: build/admin.js:287
+#: build/admin.js:288
+#: build/admin.js:289
+msgid "Delete"
+msgstr ""
+
+#: build/admin.js:283
+msgid "Site administrators"
+msgstr ""
+
+#: build/admin.js:283
+msgid "Site administrators may use Livery on their own site"
+msgstr ""
+
+#: build/admin.js:283
+msgid "Off by default. When on, each site’s administrators get Appearance, Style variations: Style Mermaid, import, export and delete of their site’s own styles, \"Save styles as a variation\" in their Site Editor, and their site’s switches. Their styles stay on their site, with their fonts in their site’s Font Library; you can copy one into the shared library below. The shared library and font packs stay yours."
+msgstr ""
+
+#: build/admin.js:283
+msgid "Site administrators now find Appearance, Style variations on their own site."
+msgstr ""
+
+#: build/admin.js:283
+msgid "Site administrators no longer see Livery’s screen. Their sites’ own styles stay and keep working."
+msgstr ""
+
+#. translators: %s: variation title.
+#: build/admin.js:284
+#, js-format
 msgid "Copy %s to the shared library"
 msgstr ""
 
 #. translators: 1: site name, 2: theme name.
-#: build/admin.js:284
+#: build/admin.js:285
 #, js-format
 msgid "The copy is offered on every site of the network that uses %2$s or one of its child themes. %1$s keeps its own."
 msgstr ""
 
 #. translators: 1: variation title, 2: version number.
-#: build/admin.js:285
+#: build/admin.js:286
 #, js-format
 msgid "The shared library has %1$s (version %2$d) for this theme: replace it with this one (as a new version)"
 msgstr ""
 
-#: build/admin.js:285
+#: build/admin.js:286
 msgid "Copy"
 msgstr ""
 
-#: build/admin.js:285
+#: build/admin.js:286
 msgid "Sites’ own styles"
 msgstr ""
 
-#: build/admin.js:285
+#: build/admin.js:286
 msgid "Styles that site administrators keep for their own site (offered on that site only)."
 msgstr ""
 
-#: build/admin.js:285
+#: build/admin.js:286
 msgid "No site has its own styles."
 msgstr ""
 
 #. translators: 1: site name, 2: theme name, 3: version number.
-#: build/admin.js:286
+#: build/admin.js:287
 #, js-format
 msgid "%1$s, for %2$s, version %3$d"
 msgstr ""
 
-#: build/admin.js:286
-#: build/admin.js:288
+#: build/admin.js:287
+#: build/admin.js:289
 msgid "Browse patterns"
 msgstr ""
 
-#: build/admin.js:286
+#: build/admin.js:287
 msgid "Copy to the shared library"
 msgstr ""
 
-#: build/admin.js:286
-#: build/admin.js:290
+#: build/admin.js:287
+#: build/admin.js:291
 msgid "Delete style variation"
 msgstr ""
 
 #. translators: 1: variation title, 2: site name.
-#: build/admin.js:287
+#: build/admin.js:288
 #, js-format
 msgid "Delete %1$s from %2$s’s own styles? Sites that use it keep their copy."
 msgstr ""
 
 #. translators: 1: variation title, 2: version number.
-#: build/admin.js:288
+#: build/admin.js:289
 #, js-format
 msgid "%1$s is in the shared library (version %2$d)."
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "One palette"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Dark palette too"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Light palette too"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "(contrast too low)"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Version"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Sites using it"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "In use"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "No"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Updated"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Apply to sites"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Apply to this site"
 msgstr ""
 
-#: build/admin.js:288
+#: build/admin.js:289
 msgid "Export"
 msgstr ""
 
 #. translators: 1: variation title, 2: version number.
-#: build/admin.js:289
+#: build/admin.js:290
 #, js-format
 msgid "%1$s saved (version %2$d). It now appears in the Site Editor, Styles, Browse styles, on its theme."
 msgstr ""
 
-#: build/admin.js:289
+#: build/admin.js:290
 msgid "Import a style variation"
 msgstr ""
 
-#: build/admin.js:289
+#: build/admin.js:290
 msgid "Save a site’s styles as a variation"
 msgstr ""
 
-#: build/admin.js:289
+#: build/admin.js:290
 msgid "Save this site’s styles as a variation"
 msgstr ""
 
 #. translators: %s: variation title.
-#: build/admin.js:290
+#: build/admin.js:291
 #, js-format
 msgid "Apply %s"
 msgstr ""
 
-#: build/admin.js:290
+#: build/admin.js:291
 msgid "Results"
 msgstr ""
 
-#: build/admin.js:290
+#: build/admin.js:291
 msgid "Apply the new version"
 msgstr ""
 
 #. translators: 1: number of sites, 2: variation title, 3: version number.
-#: build/admin.js:291
+#: build/admin.js:292
 #, js-format
 msgid "%1$d site uses an older version of %2$s (now version %3$d)."
 msgid_plural "%1$d sites use an older version of %2$s (now version %3$d)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:291
+#: build/admin.js:292
 msgid "Stored variations"
 msgstr ""
 
-#: build/admin.js:291
+#: build/admin.js:292
 msgid "Save a site’s styles"
 msgstr ""
 
-#: build/admin.js:291
+#: build/admin.js:292
 msgid "Save this site’s styles"
 msgstr ""
 
-#: build/admin.js:291
+#: build/admin.js:292
 msgid "Import"
 msgstr ""
 
-#: build/admin.js:291
+#: build/admin.js:292
 msgid "Create a style"
 msgstr ""
 
 #. translators: %s: site name.
-#: build/admin.js:292
+#: build/admin.js:293
 #, js-format
 msgid "These are %s’s own style variations: they appear in this site’s Site Editor, Styles, Browse styles, next to the theme’s own and the network’s shared ones. Fonts they need are in this site’s Font Library (Styles, Typography, Fonts)."
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "Style variations kept here appear on every site of the network, in the Site Editor, Styles, Browse styles, when the site uses the theme they were made for or one of its child themes. Theme updates never remove them."
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "Style variations kept here appear in the Site Editor, Styles, Browse styles, when the site uses the theme they were made for or one of its child themes. Theme updates never remove them."
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "Picking a variation copies it into a site’s styles: later changes to the variation reach a site only when you apply the new version."
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "Styles in the Site Editor"
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "Search style variations"
 msgstr ""
 
-#: build/admin.js:292
+#: build/admin.js:293
 msgid "No stored style variation yet: import one, or save a site’s styles."
 msgstr ""
 
 #. translators: 1: variation title, 2: number of files kept.
-#: build/admin.js:293
+#: build/admin.js:294
 #, js-format
 msgid "%1$s deleted. %2$d font file is kept, with its license, because a site still uses it."
 msgid_plural "%1$s deleted. %2$d font files are kept, with their licenses, because sites still use them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "A dark twin for each color of the palette, made from it and checked for contrast (colors that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as \"Dark: …\" colors you can change there. Visitors see them with the light and dark switch, or when their browser prefers dark, as the site allows."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "A light twin for each color of the palette, made from it and checked for contrast (colors that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as \"Light: …\" colors you can change there. Visitors see them with the light and dark switch, or when their browser prefers light, as the site allows."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "The palette has twins already: they are replaced."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Some pairs still do not reach WCAG 2.2 AA (they use a color typed by hand, or the background). You can add the colors and change them in the palette."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Dark palette added to Styles, Colors, Palette (Custom). Save to keep it."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Light palette added to Styles, Colors, Palette (Custom). Save to keep it."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Add the colors"
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Preview light"
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Stop the preview"
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "Preview dark"
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "The canvas shows the style’s own colors."
 msgstr ""
 
-#: build/editor.js:8
+#: build/editor.js:9
 msgid "The canvas shows the twin colors."
 msgstr ""
 
 #. translators: 1: variation title, 2: version number.
-#: build/editor.js:9
+#: build/editor.js:10
 #, js-format
 msgid "%1$s saved as a style variation (version %2$d). It appears in Browse styles."
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "The styles have unsaved changes. Save them first (Save button), then save them as a variation."
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "Keep it"
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "In the shared library (every site of the network on that theme)"
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "For this site only"
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "This site’s saved styles (colors, fonts, sizes, block styles) become a stored variation, offered on every site of the network that uses the theme you choose."
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "This site’s saved styles (colors, fonts, sizes, block styles) become a stored variation."
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "Stored style variations"
 msgstr ""
 
-#: build/editor.js:9
+#: build/editor.js:10
 msgid "Save styles as a variation"
 msgstr ""
 
