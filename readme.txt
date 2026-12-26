@@ -4,7 +4,7 @@ Tags: style variations, block themes, site editor, fonts, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.9.11
+Stable tag: 0.9.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ WordPress finds style variations only as files in the active theme's folder: a t
 * **Style Mermaid** makes a variation for the Ipsum theme, with a live preview: start from one of 20 ready styles (or Ipsum itself); choose fonts (39 families in the plugin, pairs from the ready styles, any font installed in the site's Font Library, font pairs for Arabic, Hebrew, Devanagari, Thai, Bengali, Tamil, Gujarati, Gurmukhi, Georgian, Armenian, Ethiopic, Cyrillic and Greek); browse every preset palette, filter them by accent color, or get five moods from one accent; edit colors as in the Site Editor (palette, text, links, headings, captions, gradients, duotone), with WCAG 2.2 contrast checks and a Fix button; typography, widths and spacing; then a look for a few blocks (buttons, corners, images, quotes, separator, menu, code), saved in the style as the Site Editor's own block styles, so you can keep changing them there. Add the result to the library, or download it as a zip.
 * **Browse patterns**: see the site's patterns (the theme's, WordPress's and plugins') with a stored style, or the one Style Mermaid is making, applied. WordPress itself draws them on the site you choose, for the preview only: nothing is saved and the site keeps its own styles. Patterns are grouped by category, with a list to jump to each; "Sample content" shows what visitors see: sample text, menu and posts instead of the site's. Also in Style Mermaid's preview ("Patterns").
 * **Style Mermaid on a public page**: the block "Style Mermaid" lets visitors make a style and download it, with no account. It is off until a site's switch is turned on in Livery's screen.
-* **Light and dark**: a style can keep a second palette, a light or dark "twin" of each colour ("Dark: Background"...), in the Site Editor's own palette. Style Mermaid and the Site Editor (Options ⋮, Add a dark palette) calculate them from the colours and check their contrast first. Each site can show the block "Light and dark switch" (placed after the header's menu, or anywhere, also inside a Navigation block) and follow the visitor's browser preference. The style's own colours stay the default; a visitor's choice stays in their browser. Gradients made from the palette follow; images, duotone and colours typed by hand do not.
+* **Light and dark**: a style can keep a second palette, a light or dark "twin" of each color ("Dark: Background"...), in the Site Editor's own palette. Style Mermaid and the Site Editor (Options ⋮, Add a dark palette) calculate them from the colors and check their contrast first. Each site can show the block "Light and dark switch" (placed after the header's menu, or anywhere, also inside a Navigation block) and follow the visitor's browser preference. The style's own colors stay the default; a visitor's choice stays in their browser. Gradients made from the palette follow; images, duotone and colors typed by hand do not.
 * **Site administrators** (networks, off until a network administrator turns it on): each site's administrators get Appearance, Style variations on their own site: Style Mermaid, import, export and delete of their site's own styles, "Save styles as a variation" in their Site Editor, and their site's switches. Their styles and fonts stay on their site; a network administrator can copy one into the shared library.
 * **Fonts in the Font Library**: the fonts of a stored variation are installed in the Font Library of its site (the main site for the shared library), where WordPress puts installed fonts, and show in Styles, Typography, Fonts. Deleting one there that a variation or a site uses asks again first.
 * **Font packs**: fonts for 12 other scripts (Arabic with Persian and Urdu, Hebrew, Devanagari, Thai, Bengali, Tamil, Gujarati, Gurmukhi, Georgian, Armenian, Ethiopic, Cyrillic and Greek), installed once on a click (or uploaded) and used by Style Mermaid without Google Fonts or Bunny Fonts. Each pack is small (4.4 MB for all 12) and holds only the script's own letters.
@@ -54,7 +54,7 @@ Where a site turns Style Mermaid on for visitors, the choices a visitor makes ar
 
 * **Google Fonts and Bunny Fonts**, only when a visitor of a public Style Mermaid clicks "Get the font" or picks fonts for another script, where the site's second switch is on (set by network administrators). Since 0.4 the people who manage styles install fonts in the Site Editor's Font Library instead (WordPress's own Install Fonts). This website then downloads the font's CSS (fonts.googleapis.com or fonts.bunny.net) and its WOFF2 files (fonts.gstatic.com or fonts.bunny.net) once, keeps them in `uploads/windrose-livery/cache/` and serves them itself. Sent: the font's name and weights, and a browser user agent; nothing about the visitor. Google Fonts terms: https://developers.google.com/fonts/terms, privacy: https://policies.google.com/privacy. Bunny Fonts: https://fonts.bunny.net/about, privacy: https://bunny.net/privacy
 * **GitHub**, only when the people who manage the library click "Install" for a font pack: this website asks the GitHub API (api.github.com) for the Livery release that carries the font packs and downloads the pack from GitHub's release file host, then checks it against the checksum GitHub publishes. Sent: the repository name, a "Windrose" User-Agent. "Upload a pack" needs no request.
-* The bundled update library contacts the GitHub API (api.github.com) to check for and download updates of Windrose plugins: sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+* The bundled update library contacts the GitHub API (api.github.com) to check for updates of Windrose plugins, and downloads them from GitHub's file hosts (objects.githubusercontent.com, release-assets.githubusercontent.com or github-releases.githubusercontent.com): sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Frequently Asked Questions ==
 
@@ -76,9 +76,16 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 
 == Uninstall ==
 
-Uninstalling removes the stored variations (shared and sites' own), each site's record of the variation it uses, each site's Style Mermaid switches and light and dark options, the network switch, the fonts Style Mermaid downloaded (`uploads/windrose-livery/cache/`) and the installed font packs (`uploads/windrose-livery/packs/`). Fonts in the Font Library stay, as ordinary installed fonts: sites that applied a variation load them from there. Twin colours stay in sites' styles as plain colours.
+Uninstalling removes the stored variations (shared and sites' own), each site's record of the variation it uses, each site's Style Mermaid switches and light and dark options, the network switch, the fonts Style Mermaid downloaded (`uploads/windrose-livery/cache/`) and the installed font packs (`uploads/windrose-livery/packs/`). Fonts in the Font Library stay, as ordinary installed fonts: sites that applied a variation load them from there. Twin colors stay in sites' styles as plain colors.
 
 == Changelog ==
+
+= 0.9.12 =
+* Style Mermaid: three texts that still said "buttons" for the Blocks step now say "blocks"; the import dialog says that the theme is guessed from the names of a style's colors, fonts and sizes; the text of the public Style Mermaid switch names all three limits for visitors (20 downloads, 20 new fonts and 600 previews an hour).
+* Texts on the screens use US spelling throughout ("colors"), and the sample date in Style Mermaid's preview is January 1, 2026.
+* The release zip now holds a translations template (languages/windrose-livery.pot) and build/third-party-notices.txt: the npm packages inside the built scripts, each with its version and license.
+* The External services section names the hosts updates are downloaded from.
+* Windrose Common 1.5.2 (comments only). No other change in behavior.
 
 = 0.9.11 =
 * A release that needs a newer WordPress or PHP than the site has is not installed: WordPress refuses it where it checks, and the plugin's updater refuses the download in every other case. Each release now says its minimum versions, and Windrose Common 1.5.1 passes them to WordPress with the update offer and the "View details" window. No automatic update is started for such a release.
@@ -128,10 +135,10 @@ Uninstalling removes the stored variations (shared and sites' own), each site's 
 * Code: all WordPress packages on their newest releases.
 
 = 0.9.2 =
-* Styles with language rules (the design kit's Japanese and Korean rules): whenever a style enters the library (import, a site's styles saved as a style, a copy to the shared library), a font that serves only its language rule gets the language in its family name (for example noto-sans-jp-lang-ja), as Style Mermaid writes it since 0.9.1, so the rule also works when a site administrator applies the style. A font the style also uses elsewhere keeps its name. Styles already in the library: import them again with Replace.
+* Styles with language rules (the ready styles' Japanese and Korean rules): whenever a style enters the library (import, a site's styles saved as a style, a copy to the shared library), a font that serves only its language rule gets the language in its family name (for example noto-sans-jp-lang-ja), as Style Mermaid writes it since 0.9.1, so the rule also works when a site administrator applies the style. A font the style also uses elsewhere keeps its name. Styles already in the library: import them again with Replace.
 
 = 0.9.1 =
-* Language fonts (Persian, Urdu…) now work for site administrators too: the language is part of the language font's family name in the style (for example vazirmatn-lang-fa), which WordPress keeps for everybody, instead of a custom setting it removes for anyone who may not add unfiltered HTML. Styles made before 0.9.1, and imported styles whose rules are only in settings.custom (the design kit's Japanese and Korean rules), keep working when a network administrator applies them; a site administrator needs a style made again in Style Mermaid (Persian, Urdu).
+* Language fonts (Persian, Urdu…) now work for site administrators too: the language is part of the language font's family name in the style (for example vazirmatn-lang-fa), which WordPress keeps for everybody, instead of a custom setting it removes for anyone who may not add unfiltered HTML. Styles made before 0.9.1, and imported styles whose rules are only in settings.custom (the ready styles' Japanese and Korean rules), keep working when a network administrator applies them; a site administrator needs a style made again in Style Mermaid (Persian, Urdu).
 * Style Mermaid: "Add and use on this site" says the style is used when WordPress removed some of it, and then says what was removed.
 * Public Style Mermaid: the visitor limits count an IPv6 /64 as one visitor.
 * Fonts from Google or Bunny Fonts: cached files that no cache entry names any more are removed after an hour.
@@ -158,20 +165,20 @@ Uninstalling removes the stored variations (shared and sites' own), each site's 
 * Sample content: placeholders for the site's title, menu, logo and posts, never saved. Visitors of a public Style Mermaid always see it, with only the Ipsum theme's and WordPress's patterns: what a site shows with a new style before adding its own.
 
 = 0.5.0 =
-* Style Mermaid, Blocks step (was Buttons): a look for buttons (now also their hover colour and size), corners (one choice for images, featured images, covers, quotes, pullquotes and code), images (frame: none, line, shadow), quotes and pullquotes (soft background, lines, plain), the separator (color, thickness), the menu (letters, weight, space between items) and code (line or soft background). Each look is saved in the style's theme.json, so the Site Editor's Styles, Blocks shows it and can change it further, and everyone who imports the style gets all of it (no custom CSS).
+* Style Mermaid, Blocks step (was Buttons): a look for buttons (now also their hover color and size), corners (one choice for images, featured images, covers, quotes, pullquotes and code), images (frame: none, line, shadow), quotes and pullquotes (soft background, lines, plain), the separator (color, thickness), the menu (letters, weight, space between items) and code (line or soft background). Each look is saved in the style's theme.json, so the Site Editor's Styles, Blocks shows it and can change it further, and everyone who imports the style gets all of it (no custom CSS).
 * Buttons: focus and pressed colors follow the chosen colors.
 * The preview's button for the other palette is now called "Dark/light switch".
 * The preview shows more blocks (a separator, a pullquote, a cover, a real image) and scrolls to the block whose look you are choosing.
 
 = 0.4.0 =
-* Light and dark: twin colours for each colour of a style, in the palette; "Add a dark palette" (or light) in Style Mermaid and in the Site Editor (Options ⋮), contrast checked for both schemes before adding; "Preview dark" in the Site Editor; the block "Light and dark switch" (after the header's menu while on, or anywhere); per site: show the switch, follow the browser preference. The 20 ready styles have their twins.
+* Light and dark: twin colors for each color of a style, in the palette; "Add a dark palette" (or light) in Style Mermaid and in the Site Editor (Options ⋮), contrast checked for both schemes before adding; "Preview dark" in the Site Editor; the block "Light and dark switch" (after the header's menu while on, or anywhere); per site: show the switch, follow the browser preference. The 20 ready styles have their twins.
 * Site administrators may keep their own styles on their site, when a network administrator allows it (off by default); network administrators can copy them into the shared library.
 * Fonts now live in WordPress's Font Library (the main site's for the shared library, a site's own for its styles), and deleting one that is in use asks again. Livery's screen moves the fonts of earlier versions there (Check, then Move; or `wp windrose-livery migrate-fonts --run`).
 * Style Mermaid for managers takes fonts from the Font Library instead of Google Fonts and Bunny Fonts; "Add and use on this site" on a site's own screen.
 
 = 0.3.0 =
 * Font packs: fonts for 12 other scripts without Google Fonts or Bunny Fonts, from this version's GitHub release ("Install", checksum checked) or uploaded by hand ("Upload a pack"); a "Font packs" card on Livery's screen, and "Install" in Style Mermaid's Fonts step. Styles keep their own copies of the fonts, so removing a pack changes no style.
-* Language rules: a font for one language of a script (Persian: Vazirmatn; Urdu: Noto Nastaliq Urdu), used only on pages and page parts in that language; also for styles made elsewhere (the design kit's styles use it to show Japanese and Korean in their own fonts).
+* Language rules: a font for one language of a script (Persian: Vazirmatn; Urdu: Noto Nastaliq Urdu), used only on pages and page parts in that language; also for styles made elsewhere (the ready styles use it to show Japanese and Korean in their own fonts).
 * Size next to Latin text for each script (font size-adjust), measured for every pack font; Livery now keeps `sizeAdjust` and the three line overrides of a font face on import.
 * Visitors of a public Style Mermaid can use installed font packs.
 

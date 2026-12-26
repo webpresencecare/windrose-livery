@@ -25,17 +25,17 @@ function LightDark( { site, save } ) {
 	let help = '';
 	if ( 'dark' === site.twins ) {
 		help = __(
-			'This site’s style has dark twin colours: the switch offers dark; its own light colours stay the default.',
+			'This site’s style has dark twin colors: the switch offers dark; its own light colors stay the default.',
 			'windrose-livery'
 		);
 	} else if ( 'light' === site.twins ) {
 		help = __(
-			'This site’s style has light twin colours: the switch offers light; its own dark colours stay the default.',
+			'This site’s style has light twin colors: the switch offers light; its own dark colors stay the default.',
 			'windrose-livery'
 		);
 	} else {
 		help = __(
-			'The style this site uses has no light or dark twin colours yet, so these options do nothing for now. Add them in Style Mermaid (Colors, Light and dark) or in the Site Editor (Options ⋮, Add a dark palette).',
+			'The style this site uses has no light or dark twin colors yet, so these options do nothing for now. Add them in Style Mermaid (Colors, Light and dark) or in the Site Editor (Options ⋮, Add a dark palette).',
 			'windrose-livery'
 		);
 	}
@@ -114,7 +114,7 @@ export default function MermaidSettings( { notify } ) {
 			<CardBody>
 				<p>
 					{ __(
-						'Style Mermaid on public pages: the block Style Mermaid lets visitors make a style for Ipsum and download it, with no account. Off by default. Visitors are limited to 20 downloads and 20 new fonts an hour (counted with a hash of their address, kept one hour); the site’s privacy policy guide has a paragraph about it.',
+						'Style Mermaid on public pages: the block Style Mermaid lets visitors make a style for Ipsum and download it, with no account. Off by default. Visitors are limited to 20 downloads, 20 new fonts and 600 previews an hour (counted with a hash of their address, kept one hour); the site’s privacy policy guide has a paragraph about it.',
 						'windrose-livery'
 					) }
 				</p>

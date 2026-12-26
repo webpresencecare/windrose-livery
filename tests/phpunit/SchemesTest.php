@@ -1,6 +1,6 @@
 <?php
 /**
- * Light and dark: twin colours, the page rules, the head script, the switch block and its place, contrast of
+ * Light and dark: twin colors, the page rules, the head script, the switch block and its place, contrast of
  * the other scheme.
  *
  * @package Windrose\Livery
@@ -56,7 +56,7 @@ class SchemesTest extends Livery_TestCase {
 	}
 
 	/**
-	 * Applies a variation with these colours to the Ipsum site.
+	 * Applies a variation with these colors to the Ipsum site.
 	 */
 	private function site_with_twins(): void {
 		$brand                                 = $this->brand();
@@ -65,7 +65,7 @@ class SchemesTest extends Livery_TestCase {
 		Applier::apply( Library::get( $saved['id'] ), array( self::$ipsum_site ) );
 	}
 
-	public function test_twins_are_found_by_slug_when_their_colour_exists(): void {
+	public function test_twins_are_found_by_slug_when_their_color_exists(): void {
 		$this->assertSame(
 			array(
 				'scheme' => 'dark',
@@ -79,14 +79,14 @@ class SchemesTest extends Livery_TestCase {
 		$this->assertSame( '', Schemes::twins( array_slice( $this->palette(), 0, 2 ) )['scheme'] );
 	}
 
-	public function test_applied_twins_are_custom_colours_apart_from_the_style_s_own(): void {
+	public function test_applied_twins_are_custom_colors_apart_from_the_style_s_own(): void {
 		$this->site_with_twins();
 		$palette = $this->site_styles( self::$ipsum_site )['settings']['color']['palette'];
-		$this->assertSame( array( 'base', 'contrast' ), array_column( $palette['theme'], 'slug' ), 'The style’s own colours: Theme.' );
+		$this->assertSame( array( 'base', 'contrast' ), array_column( $palette['theme'], 'slug' ), 'The style’s own colors: Theme.' );
 		$this->assertSame(
 			array( 'windrose-livery-dark-base', 'windrose-livery-dark-contrast', 'windrose-livery-dark-gone' ),
 			array_column( $palette['custom'], 'slug' ),
-			'Twins: Custom, after any custom colours.'
+			'Twins: Custom, after any custom colors.'
 		);
 		switch_to_blog( self::$ipsum_site );
 		WP_Theme_JSON_Resolver::clean_cached_data();
@@ -95,7 +95,7 @@ class SchemesTest extends Livery_TestCase {
 		WP_Theme_JSON_Resolver::clean_cached_data();
 	}
 
-	public function test_the_page_rules_point_colours_at_their_twins(): void {
+	public function test_the_page_rules_point_colors_at_their_twins(): void {
 		$twins = Schemes::twins( $this->palette() );
 		$css   = Schemes::css( $twins, false );
 		$this->assertSame(
@@ -221,7 +221,7 @@ class SchemesTest extends Livery_TestCase {
 		$this->assertTrue( $text['pass'] );
 		$this->assertNull( Contrast::check_twins( array( 'color' => array( 'palette' => array_slice( $this->palette(), 0, 2 ) ) ), $styles ) );
 
-		// A twin text colour too close to its twin background fails, and the summary says so.
+		// A twin text color too close to its twin background fails, and the summary says so.
 		$bad                                 = $settings;
 		$bad['color']['palette'][3]['color'] = '#333333';
 		$this->assertFalse( Contrast::summary( $bad, $styles )['twin'] );

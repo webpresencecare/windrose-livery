@@ -6,7 +6,7 @@
  * phone width, the jump list; the stylesheet equals the site's own after really applying the style; Style Mermaid's
  * Patterns view follows the style being made. Visitor: the public Style Mermaid shows only Ipsum's and WordPress's
  * patterns with sample content, never the site's; stored styles and the switch off are refused. Nothing is saved
- * by the browser (posts and menus counted). Another plugin's patterns (0.7, as Windrose Knotboard will send them):
+ * by the browser (posts and menus counted). Another plugin's patterns (0.7, as Windrose Knotboard sends them):
  * a test must-use plugin on the throwaway site only, rendered as one page for a visitor while the public Style Mermaid
  * is off. Everything is deleted at the end.
  */

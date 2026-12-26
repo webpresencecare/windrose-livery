@@ -1,12 +1,12 @@
 /**
- * Light and dark twins (includes/class-schemes.php): for each colour of a style, a twin in the other scheme, kept in
+ * Light and dark twins (includes/class-schemes.php): for each color of a style, a twin in the other scheme, kept in
  * the same palette with the slug `windrose-livery-dark-<slug>` (or `-light-`) and a name such as "Dark: Background".
  * Shared by Style Mermaid and the Site Editor's "Add a dark palette".
  *
- * Calculating them: each colour's OKLCH lightness is turned around within the palette's range (the lightest colour
+ * Calculating them: each color's OKLCH lightness is turned around within the palette's range (the lightest color
  * becomes the darkest end of the other scheme, and the darkest the lightest), hue and transparency kept, chroma a
  * little lower on dark backgrounds. Then Livery's contrast checks run with the twins in place, and each twin a
- * failing check points to is moved to the nearest colour that passes (as "Fix" does), a few rounds.
+ * failing check points to is moved to the nearest color that passes (as "Fix" does), a few rounds.
  */
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -23,25 +23,25 @@ export const TWIN_PREFIX = 'windrose-livery-';
 const TWIN_RE = /^windrose-livery-(dark|light)-([a-z0-9-]+)$/;
 
 /**
- * The twin slug of a colour.
+ * The twin slug of a color.
  *
  * @param {string} scheme dark or light.
- * @param {string} slug   Colour slug.
+ * @param {string} slug   Color slug.
  * @return {string} Slug.
  */
 export const twinSlug = ( scheme, slug ) =>
 	`${ TWIN_PREFIX }${ scheme }-${ slug }`;
 
 /**
- * Whether a palette colour is a twin.
+ * Whether a palette color is a twin.
  *
- * @param {Object} color Colour.
+ * @param {Object} color Color.
  * @return {boolean} Twin.
  */
 export const isTwin = ( color ) => TWIN_RE.test( color?.slug ?? '' );
 
 /**
- * The twins of a palette: the other scheme and, for each colour with a twin, its twin's slug.
+ * The twins of a palette: the other scheme and, for each color with a twin, its twin's slug.
  *
  * @param {Object[]} palette Palette.
  * @return {{scheme: string, map: Object}} Scheme ('' without twins), base slug => twin slug.
@@ -65,7 +65,7 @@ export function findTwins( palette ) {
 }
 
 /**
- * Settings with each colour that has a twin replaced by its twin (the other scheme, for checks and previews).
+ * Settings with each color that has a twin replaced by its twin (the other scheme, for checks and previews).
  *
  * @param {Object} settings Settings.
  * @return {?Object} Settings, or null without twins.
@@ -103,7 +103,7 @@ export function twinChecks( settings, styles ) {
 }
 
 /**
- * The scheme of a style's own colours, from its page background.
+ * The scheme of a style's own colors, from its page background.
  *
  * @param {Object} settings Settings.
  * @param {Object} styles   Styles.
@@ -142,18 +142,18 @@ export const withoutTwins = ( palette ) =>
  * A twin's name.
  *
  * @param {string} scheme dark or light.
- * @param {string} name   The colour's name.
+ * @param {string} name   The color's name.
  * @return {string} Name.
  */
 export function twinName( scheme, name ) {
 	return 'dark' === scheme
 		? sprintf(
-				/* translators: %s: colour name. */
+				/* translators: %s: color name. */
 				__( 'Dark: %s', 'windrose-livery' ),
 				name
 			)
 		: sprintf(
-				/* translators: %s: colour name. */
+				/* translators: %s: color name. */
 				__( 'Light: %s', 'windrose-livery' ),
 				name
 			);

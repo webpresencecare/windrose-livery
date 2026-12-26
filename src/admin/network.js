@@ -1,6 +1,6 @@
 /**
- * Livery's network screen: the switch for site administrators, every site's own styles with "Copy to the shared
- * library", and the move of fonts from versions before 0.4 into the Font Library.
+ * Livery's network screen: the switch for site administrators, and every site's own styles with "Copy to the shared
+ * library".
  */
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import {

@@ -36,7 +36,7 @@ const icon = (
 );
 
 /**
- * Editor view: the button as visitors see it with the style's own colours.
+ * Editor view: the button as visitors see it with the style's own colors.
  *
  * @param {Object}                  props
  * @param {Object}                  props.attributes    Attributes.
@@ -52,7 +52,7 @@ function Edit( { attributes, setAttributes } ) {
 		);
 	} else if ( ! data.scheme ) {
 		warning = __(
-			'The style this site uses has no light or dark twin colours yet, so visitors do not see this block. Add them in the Site Editor: Options (⋮), Add a dark palette.',
+			'The style this site uses has no light or dark twin colors yet, so visitors do not see this block. Add them in the Site Editor: Options (⋮), Add a dark palette.',
 			'windrose-livery'
 		);
 	}

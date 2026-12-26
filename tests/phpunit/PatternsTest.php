@@ -332,7 +332,7 @@ class PatternsTest extends Livery_TestCase {
 	}
 
 	/**
-	 * A test source (as Windrose Knotboard will be): two offered items, one item for administrators only, and what
+	 * A test source (as Windrose Knotboard is): two offered items, one item for administrators only, and what
 	 * the filter was asked.
 	 *
 	 * @param array<int, mixed> $asked Filled with the filter's arguments.

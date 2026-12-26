@@ -1,9 +1,9 @@
 /**
  * Light and dark in the Site Editor (Options ⋮): "Add a dark palette" (or light) and "Preview dark" (or light).
  *
- * The twins are colours of the site's own palette (Styles, Colors, Palette, Custom), so core edits, saves, exports
- * and applies them like any colour (includes/class-schemes.php). Adding them only changes the styles being edited:
- * core's Save button saves them. The preview points the canvas's colour variables at the twins while it is on.
+ * The twins are colors of the site's own palette (Styles, Colors, Palette, Custom), so core edits, saves, exports
+ * and applies them like any color (includes/class-schemes.php). Adding them only changes the styles being edited:
+ * core's Save button saves them. The preview points the canvas's color variables at the twins while it is on.
  */
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import { PluginMoreMenuItem } from '@wordpress/editor';
@@ -81,7 +81,7 @@ function useCurrentStyles() {
 }
 
 /**
- * The dialog: the calculated twins and their contrast, then "Add the colours".
+ * The dialog: the calculated twins and their contrast, then "Add the colors".
  *
  * @param {Object}     props
  * @param {Object}     props.current Current styles.
@@ -138,11 +138,11 @@ function AddDialog( { current, onClose } ) {
 			<p>
 				{ 'dark' === made.scheme
 					? __(
-							'A dark twin for each colour of the palette, made from it and checked for contrast (colours that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as "Dark: …" colours you can change there. Visitors see them with the light and dark switch, or when their browser prefers dark, as the site allows.',
+							'A dark twin for each color of the palette, made from it and checked for contrast (colors that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as "Dark: …" colors you can change there. Visitors see them with the light and dark switch, or when their browser prefers dark, as the site allows.',
 							'windrose-livery'
 						)
 					: __(
-							'A light twin for each colour of the palette, made from it and checked for contrast (colours that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as "Light: …" colours you can change there. Visitors see them with the light and dark switch, or when their browser prefers light, as the site allows.',
+							'A light twin for each color of the palette, made from it and checked for contrast (colors that failed were moved to the nearest that passes). They are added to Styles, Colors, Palette, as "Light: …" colors you can change there. Visitors see them with the light and dark switch, or when their browser prefers light, as the site allows.',
 							'windrose-livery'
 						) }
 			</p>
@@ -176,7 +176,7 @@ function AddDialog( { current, onClose } ) {
 			{ ! made.passes && (
 				<Notice status="warning" isDismissible={ false }>
 					{ __(
-						'Some pairs still do not reach WCAG 2.2 AA (they use a colour typed by hand, or the background). You can add the colours and change them in the palette.',
+						'Some pairs still do not reach WCAG 2.2 AA (they use a color typed by hand, or the background). You can add the colors and change them in the palette.',
 						'windrose-livery'
 					) }
 				</Notice>
@@ -196,7 +196,7 @@ function AddDialog( { current, onClose } ) {
 					disabled={ ! current.id }
 					accessibleWhenDisabled
 				>
-					{ __( 'Add the colours', 'windrose-livery' ) }
+					{ __( 'Add the colors', 'windrose-livery' ) }
 				</Button>
 			</Buttons>
 		</div>
@@ -214,7 +214,7 @@ function previewCss( twins ) {
 	Object.entries( twins.map ).forEach( ( [ base, twin ] ) => {
 		decl += `--wp--preset--color--${ base }:var(--wp--preset--color--${ twin });`;
 	} );
-	// Core may define the colour variables on :root, body or the editor wrapper: outrank each.
+	// Core may define the color variables on :root, body or the editor wrapper: outrank each.
 	return `html:root,html:root body,.editor-styles-wrapper.editor-styles-wrapper{${ decl }}`;
 }
 
@@ -301,11 +301,11 @@ export default function LightDarkItems() {
 						speak(
 							preview
 								? __(
-										'The canvas shows the style’s own colours.',
+										'The canvas shows the style’s own colors.',
 										'windrose-livery'
 									)
 								: __(
-										'The canvas shows the twin colours.',
+										'The canvas shows the twin colors.',
 										'windrose-livery'
 									)
 						);

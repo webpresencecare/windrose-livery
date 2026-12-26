@@ -295,7 +295,7 @@ export function hueDistance( a, b ) {
 }
 
 /**
- * Whether a palette's accent is near a chosen accent: similar hue for colorful accents, or both nearly grey.
+ * Whether a palette's accent is near a chosen accent: similar hue for colorful accents, or both nearly gray.
  *
  * @param {string} accent Palette accent.
  * @param {string} chosen Chosen color.

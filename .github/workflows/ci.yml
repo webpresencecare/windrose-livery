@@ -50,13 +50,18 @@ jobs:
           php-version: '8.4'
           coverage: none
           tools: composer:v2
-      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: composer install (tried again when GitHub refuses a download)
+        run: |
+          for try in 1 2 3 4; do
+            composer install --prefer-dist --no-interaction --no-progress && exit 0
+            [ "$try" = 4 ] || sleep $(( try * 30 ))
+          done
+          exit 1
       - name: PHPCS
         run: vendor/bin/phpcs --standard=phpcs.xml.dist
       - name: PHPStan level 8
         run: vendor/bin/phpstan analyse -c phpstan.neon.dist --no-progress --memory-limit=1G
 
-  # For a plugin without JavaScript (no package.json), delete this job.
   javascript:
     name: JavaScript (lint, unit tests, build up to date)
     runs-on: ubuntu-latest
@@ -74,7 +79,7 @@ jobs:
       - name: A fresh build must equal the committed build/
         run: |
           npm run build
-          if ! git diff --exit-code -- build/; then
+          if ! git diff --exit-code -- build/ || [ -n "$(git status --porcelain -- build/)" ]; then
             echo "::error::build/ is out of date: run npm run build and commit the result."
             exit 1
           fi
@@ -112,7 +117,13 @@ jobs:
           coverage: none
           tools: composer:v2
           extensions: mysqli, zip, intl, sodium
-      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: composer install (tried again when GitHub refuses a download)
+        run: |
+          for try in 1 2 3 4; do
+            composer install --prefer-dist --no-interaction --no-progress && exit 0
+            [ "$try" = 4 ] || sleep $(( try * 30 ))
+          done
+          exit 1
       - name: WordPress and its test library
         env:
           WP_BUILD: ${{ matrix.wp }}

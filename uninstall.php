@@ -10,7 +10,7 @@
  *
  * Kept on purpose: the fonts in each site's Font Library (since 0.4: installed fonts like any other, which sites
  * that applied a variation load; their saved styles are a copy and keep working), the files of versions
- * before 0.4 in `uploads/windrose-livery/fonts/`, and every site's saved styles (twin colours stay as plain colours).
+ * before 0.4 in `uploads/windrose-livery/fonts/`, and every site's saved styles (twin colors stay as plain colors).
  *
  * @package Windrose\Livery
  */

@@ -1,18 +1,33 @@
 #!/usr/bin/env python3
-"""Builds Style Mermaid's bundled data (development only, Python standard library).
+"""Builds Style Mermaid's bundled data. For maintainers only (Python standard library): the files it writes are
+committed, so nobody needs to run it to build or to use the plugin.
 
-Reads the design kit (its folder as the first argument: generic variations made for Ipsum) and Ipsum
-itself, and writes into the plugin:
+Input, three arguments:
+
+1. A folder of style variations made for Ipsum, one folder per style, in the shape Livery's export writes:
+   <slug>/<slug>.json (the variation: title, description, settings, styles), <slug>/fonts.json
+   ({"fontFamilies": [...]}, each face's first "src" a "file:./" path relative to that folder) and the font files
+   (WOFF2) it names, each next to its license text (a file whose name starts with OFL or LICENSE). Every variation
+   names its heading font (styles.elements.heading.typography.fontFamily) and its text font
+   (styles.typography.fontFamily) as font presets, and the fonts.json of at least one style lists the family
+   "jetbrains-mono" (its faces are then replaced by Ipsum's). Folders whose name starts with "_" or ".", and
+   folders named reference, tools, zips or test, are skipped.
+2. The folder of the Ipsum theme: its theme.json, assets/fonts/inter/, assets/fonts/jetbrains-mono/ and
+   styles/colors/*.json.
+3. The license text of Inter (its OFL.txt), copied next to Inter's files.
+
+Output, in the plugin (assets/fonts/ is emptied first):
 
 - assets/fonts/<slug>/                  the Latin font files (WOFF2) and their license texts;
 - assets/mermaid/fonts.json             the bundled font catalog (name, category, faces, coverage);
-- assets/mermaid/styles.json            the ready styles (the kit's variations, font references by role) and Ipsum;
+- assets/mermaid/styles.json            the ready styles (those variations, font references by role) and Ipsum;
 - assets/mermaid/palettes.json          Ipsum's own color presets.
 It does not write assets/mermaid/scripts.json (font pairs for other scripts, fetched from Google Fonts or Bunny Fonts
 on a click): that file is edited by hand, and each family in it was checked on both services.
 
-Usage: bin/mermaid-data.py <kit folder> <ipsum folder> <Inter OFL.txt>
-Font references in styles become role placeholders: var:preset|font-family|@heading, @text, @labels.
+Usage: bin/mermaid-data.py <styles folder> <ipsum folder> <Inter OFL.txt>
+Font references in styles become role placeholders, var:preset|font-family|@heading and @text; each style's "fonts"
+entry names its heading, text and labels fonts.
 """
 
 import json
@@ -20,7 +35,7 @@ import os
 import shutil
 import sys
 
-KIT, IPSUM, INTER_OFL = sys.argv[1], sys.argv[2], sys.argv[3]
+STYLES, IPSUM, INTER_OFL = sys.argv[1], sys.argv[2], sys.argv[3]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, 'assets', 'fonts')
 DATA = os.path.join(ROOT, 'assets', 'mermaid')
@@ -125,8 +140,8 @@ def main():
         shutil.rmtree(FONTS)
     catalog = {}
     styles = []
-    for entry in sorted(os.listdir(KIT)):
-        folder = os.path.join(KIT, entry)
+    for entry in sorted(os.listdir(STYLES)):
+        folder = os.path.join(STYLES, entry)
         if entry.startswith(('_', '.')) or entry in ('reference', 'tools', 'zips', 'test') or not os.path.isdir(folder):
             continue
         variation = load(os.path.join(folder, entry + '.json'))

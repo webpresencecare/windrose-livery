@@ -4,7 +4,7 @@
 	"name": "windrose/light-dark-switch",
 	"title": "Light and dark switch",
 	"category": "theme",
-	"description": "A button that lets visitors switch between the style's own colours and its light or dark twins. Shows nothing until the site's light and dark switch is on and its style has twin colours.",
+	"description": "A button that lets visitors switch between the style's own colors and its light or dark twins. Shows nothing until the site's light and dark switch is on and its style has twin colors.",
 	"keywords": [ "dark mode", "light mode", "colour scheme", "color scheme", "theme" ],
 	"textdomain": "windrose-livery",
 	"attributes": {

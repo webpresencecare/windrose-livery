@@ -1,9 +1,9 @@
-# Publishes a GitHub release when a version tag is pushed (git tag v0.2.0, then push the tag; GitHub Desktop: History,
-# right-click the commit, Create Tag, then Push). The release carries <slug>.zip with a <slug>/ root folder and, when
-# assets/mermaid/packs.json names this release, the 12 font packs windrose-livery-fonts-<script>.zip; GitHub publishes
-# their sha256 digests, which Windrose Common checks before installing an update or a pack. The release notes start
-# with the plugin's "Requires at least" and "Requires PHP" headers: the updater puts them in the update offer, and
-# WordPress then refuses the update on a site that is too old for it.
+# Publishes a GitHub release when a version tag (vX.Y.Z, the plugin's Version header) is pushed. The release carries
+# <slug>.zip with a <slug>/ root folder and, when assets/mermaid/packs.json names this release, the 12 font packs
+# windrose-livery-fonts-<script>.zip; GitHub publishes their sha256 digests, which Windrose Common checks before
+# installing an update or a pack. The release notes start with the plugin's "Requires at least" and "Requires PHP"
+# headers: the updater puts them in the update offer, and WordPress then refuses the update on a site that is too old
+# for it.
 name: Release
 
 on:

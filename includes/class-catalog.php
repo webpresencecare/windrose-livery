@@ -4,9 +4,9 @@
  *
  * | File                          | Holds                                                                     |
  * |-------------------------------|---------------------------------------------------------------------------|
- * | `assets/fonts/<slug>/`        | Latin font files (WOFF2, SIL Open Font License) and their license texts   |
+ * | `assets/fonts/<slug>/`        | Latin font files (WOFF2; OFL, one Apache 2.0) and their license texts     |
  * | `assets/mermaid/fonts.json`   | Those families: name, category, generic family, coverage, faces           |
- * | `assets/mermaid/styles.json`  | Ready styles (the design kit's variations, and Ipsum), fonts by role      |
+ * | `assets/mermaid/styles.json`  | Ready styles (variations made for Ipsum, and Ipsum), fonts by role        |
  * | `assets/mermaid/palettes.json`| Ipsum's own color presets                                                 |
  * | `assets/mermaid/scripts.json` | Font pairs for other scripts, and fonts for one language of a script      |
  * | `assets/mermaid/packs.json`   | What each font pack holds (`Packs`; written by `bin/font-packs.py`)       |

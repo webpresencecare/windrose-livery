@@ -19,7 +19,7 @@ Please open an issue first, so we can agree on the approach. Then:
 - Never modify WordPress core or third-party plugins: hooks, filters and public APIs only.
 - Follow the naming conventions (prefix `windrose`, `Windrose\<Name>` namespace, `windrose-<name>` text domain).
 - All user-facing strings translatable, US English, `sprintf` with numbered placeholders and `/* translators: */` comments.
-- No external request without the site owner's opt-in; no telemetry; no custom tables.
+- Apart from the update check described in the readme (`readme.txt`, External services), no external request without the site owner's opt-in; no telemetry; no custom tables.
 - Check capabilities on the target site for every cross-site action; nonces; sanitize input, escape output.
 
 ## Checks

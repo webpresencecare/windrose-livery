@@ -210,7 +210,7 @@ export default function MermaidApp( {
 
 	const pickPalette = ( item ) => {
 		update( ( s ) => {
-			// Twins belong to the colours they were made from: the palette's own twins, or none.
+			// Twins belong to the colors they were made from: the palette's own twins, or none.
 			const extras = ( s.settings?.color?.palette ?? [] ).filter(
 				( c ) => ! isRole( c.slug ) && ! isTwin( c )
 			);
@@ -286,11 +286,11 @@ export default function MermaidApp( {
 		speak(
 			'dark' === made.scheme
 				? __(
-						'Dark palette added. Its colours are checked for contrast.',
+						'Dark palette added. Its colors are checked for contrast.',
 						'windrose-livery'
 					)
 				: __(
-						'Light palette added. Its colours are checked for contrast.',
+						'Light palette added. Its colors are checked for contrast.',
 						'windrose-livery'
 					)
 		);

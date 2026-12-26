@@ -20,11 +20,11 @@ use Windrose\Livery\Sanitizer;
 class LanguagesTest extends Livery_TestCase {
 
 	/**
-	 * Font families as the design kit's styles have them (CJK web fonts in every stack).
+	 * Font families as an imported style can have them (CJK web fonts in every stack).
 	 *
 	 * @return list<array<string, string>>
 	 */
-	private function kit_families(): array {
+	private function cjk_families(): array {
 		$scripts = '"Beiruti", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR"';
 		return array(
 			array(
@@ -66,7 +66,7 @@ class LanguagesTest extends Livery_TestCase {
 					'text'    => 'noto-sans-jp',
 				),
 			),
-			$this->kit_families(),
+			$this->cjk_families(),
 			$this->styles()
 		);
 		$this->assertStringContainsString( ':root:is(:lang(ja)){--wp--preset--font-family--roboto-slab:"Roboto Slab", "Noto Sans JP", "Beiruti", "Noto Sans SC", "Noto Sans KR", serif;--wp--preset--font-family--source-sans-3:"Source Sans 3", "Noto Sans JP", "Beiruti", "Noto Sans SC", "Noto Sans KR", sans-serif;}', $css );
@@ -101,7 +101,7 @@ class LanguagesTest extends Livery_TestCase {
 			)
 		);
 		$this->assertSame( array( 'zh', 'zh-hant' ), array_keys( $rules ), 'Lowercase, shorter first, bad ones out' );
-		$css = Languages::css( $rules, $this->kit_families(), $this->styles() );
+		$css = Languages::css( $rules, $this->cjk_families(), $this->styles() );
 		$this->assertStringContainsString( ':root:is(:lang(zh-hant),:lang(zh-tw),:lang(zh-hk),:lang(zh-mo))', $css );
 		$this->assertLessThan( strpos( $css, ':lang(zh-hant)' ), strpos( $css, ':lang(zh))' ) );
 
@@ -115,11 +115,11 @@ class LanguagesTest extends Livery_TestCase {
 						'text'    => 'vazirmatn',
 					),
 				),
-				$this->kit_families(),
+				$this->cjk_families(),
 				$this->styles()
 			)
 		);
-		$families                  = $this->kit_families();
+		$families                  = $this->cjk_families();
 		$families[0]['fontFamily'] = '"Roboto Slab", "x</style><script>", serif';
 		$css                       = Languages::css( array( 'ja' => $rules['zh'] ), $families, $this->styles() );
 		$this->assertStringNotContainsString( 'roboto-slab:', $css );
@@ -224,7 +224,7 @@ class LanguagesTest extends Livery_TestCase {
 	}
 
 	/**
-	 * A stored Ipsum variation with a Japanese rule in settings.custom, as the design kit's styles have it.
+	 * A stored Ipsum variation with a Japanese rule in settings.custom, as an imported style can have it.
 	 *
 	 * @return array<string, mixed>
 	 */

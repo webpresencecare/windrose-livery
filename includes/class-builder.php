@@ -30,7 +30,7 @@
  * no longer gets fonts from Google Fonts or Bunny Fonts for managers: they install them in the Site Editor).
  * `remote` stays for visitors of a public Style Mermaid where the site allows it.
  *
- * Light and dark: the twin colours (`Schemes`) are palette entries like any other; `clean()` and `preview()` also
+ * Light and dark: the twin colors (`Schemes`) are palette entries like any other; `clean()` and `preview()` also
  * return the contrast checks of the other scheme (`twinChecks`, null without twins).
  *
  * @package Windrose\Livery

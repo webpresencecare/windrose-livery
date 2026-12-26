@@ -108,7 +108,7 @@ test.afterAll( () => {
 	rmSync( WORK, { recursive: true, force: true } );
 } );
 
-test( 'the twins are custom colours, apart from the style’s own', async () => {
+test( 'the twins are custom colors, apart from the style’s own', async () => {
 	const palette = JSON.parse(
 		wpAt( SITE, 'eval', "echo wp_json_encode( wp_get_global_settings( array( 'color', 'palette' ) ) );" )
 	);
@@ -213,7 +213,7 @@ test( 'site editor: add a dark palette, check it, save it, preview it', async ( 
 	await expect( dialog.getByRole( 'heading', { name: 'Contrast in dark' } ) ).toBeVisible();
 	await expect( dialog.locator( 'li.is-fail' ) ).toHaveCount( 0 );
 	await expectAccessible( page, '[role="dialog"]' );
-	await dialog.getByRole( 'button', { name: 'Add the colours' } ).click();
+	await dialog.getByRole( 'button', { name: 'Add the colors' } ).click();
 	await expect( page.locator( '.components-snackbar' ).getByText( 'Dark palette added to Styles, Colors, Palette (Custom). Save to keep it.' ) ).toBeVisible();
 
 	// Saved as core's Save button saves the styles (its entity, through core's data store).

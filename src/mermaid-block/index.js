@@ -19,7 +19,7 @@ function Edit() {
 				icon="art"
 				label={ __( 'Style Mermaid', 'windrose-livery' ) }
 				instructions={ __(
-					'Visitors make a style variation for the Ipsum theme here (fonts, colors, typography, layout, buttons) and download it for Windrose Livery. It shows on the published page.',
+					'Visitors make a style variation for the Ipsum theme here (fonts, colors, typography, layout, blocks) and download it for Windrose Livery. It shows on the published page.',
 					'windrose-livery'
 				) }
 			>

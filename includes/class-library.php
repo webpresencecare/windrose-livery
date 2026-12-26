@@ -458,7 +458,8 @@ final class Library {
 	}
 
 	/**
-	 * Deletes a variation record (its font files are handled by Fonts::delete_unused()).
+	 * Deletes a variation record. Its font files are the caller's: `Fonts::unused()` and `Fonts::deletable()` before,
+	 * `Fonts::delete()` after (`Rest::delete()`).
 	 *
 	 * @param int $id Post ID.
 	 * @return bool
@@ -528,9 +529,9 @@ final class Library {
 
 	/**
 	 * Light and dark twins (`Schemes`) under the palette's "custom" origin instead of "theme", so the Site Editor lists
-	 * them apart from the style's own colours (Styles, Colors, Palette: Theme, then Custom). Core's palette panel has
-	 * only its fixed groups (default, theme, custom): a group of their own ("Dark") would need core; their names say
-	 * it ("Dark: Background"). Should core gain light and dark, this is the one place to undo.
+	 * them apart from the style's own colors (Styles, Colors, Palette: Theme, then Custom). Core's palette panel has
+	 * only its fixed groups (default, theme, custom) and no way to add one ("Dark"), so their names say it
+	 * ("Dark: Background"). Nothing else moves them: stored styles keep one plain palette list.
 	 *
 	 * @param array<mixed> $settings Settings grouped by origin.
 	 * @return array<mixed>

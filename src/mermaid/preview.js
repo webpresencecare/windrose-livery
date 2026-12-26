@@ -74,7 +74,7 @@ function sampleHtml( samples, palette = {} ) {
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#top">${ t( __( 'Learn more', 'windrose-livery' ) ) }</a></div>
 </div>
 <h2 class="wp-block-heading">${ t( __( 'A second-level heading', 'windrose-livery' ) ) }</h2>
-<p class="wp-block-post-date"><time>${ t( __( 'October 27, 2026', 'windrose-livery' ) ) }</time></p>
+<p class="wp-block-post-date"><time>${ t( __( 'January 1, 2026', 'windrose-livery' ) ) }</time></p>
 <div class="wp-block-group has-accent-5-background-color has-background is-layout-constrained" style="padding:var(--wp--preset--spacing--40)">
 <h3 class="wp-block-heading">${ t( __( 'A card', 'windrose-livery' ) ) }</h3>
 <p>${ t( __( 'Text on Surface, as in cards, quotes and code.', 'windrose-livery' ) ) }</p>
@@ -137,7 +137,7 @@ export default function Preview( {
 	const patternSites =
 		sites ?? ( config.patterns?.site ? [ config.patterns.site ] : [] );
 	const [ result, setResult ] = useState( null );
-	// Which colours show: the style's own, or its twins (when it has them).
+	// Which colors show: the style's own, or its twins (when it has them).
 	const [ showTwins, setShowTwins ] = useState( false );
 	const [ error, setError ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );

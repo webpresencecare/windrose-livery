@@ -13,7 +13,7 @@
  * - "Save styles as a variation" saves the site's saved styles (POST /from-site) into the shared library (network
  *   administrators; on a single site, its administrators) or into the site's own styles (its administrators, when
  *   the network allows it; network administrators choose where);
- * - "Add a dark palette" (or light): calculates twin colours (`Schemes`) from the current palette, checks and fixes
+ * - "Add a dark palette" (or light): calculates twin colors (`Schemes`) from the current palette, checks and fixes
  *   their contrast, shows them, and adds them to the styles being edited (saved with core's Save button);
  * - "Preview dark" (or light): shows the canvas with the twins while it is on.
  * Light and dark items are for anyone who may edit the site's styles (`edit_theme_options`).
@@ -56,7 +56,8 @@ final class Editor {
 	}
 
 	/**
-	 * Loads the "Save styles as a variation" menu item, in the Site Editor only, for library managers.
+	 * Loads the Site Editor's script (the "Save styles as a variation" menu item, light and dark), in the Site Editor
+	 * only, for anyone who may edit theme options there; the script offers saving to the libraries that person manages.
 	 *
 	 * @return void
 	 */

@@ -105,7 +105,7 @@ final class Languages {
 	}
 
 	/**
-	 * Imported styles (the design kit's `ja` and `ko` rules): a rule whose font serves only that rule gets the language
+	 * Imported styles (for example with `ja` and `ko` rules): a rule whose font serves only that rule gets the language
 	 * in its family slug, as Style Mermaid writes it, so the rule survives WordPress's filter for site administrators.
 	 * A font the style names anywhere else (a style, a block, another rule) keeps its slug.
 	 *

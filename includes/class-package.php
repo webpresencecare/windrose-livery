@@ -147,14 +147,13 @@ final class Package {
 		if ( $total > self::MAX_TOTAL ) {
 			return new WP_Error( 'windrose_livery_zip_size', __( 'This zip file is larger than 80 MB once unpacked.', 'windrose-livery' ) );
 		}
+		if ( array() === $candidates ) {
+			return new WP_Error( 'windrose_livery_zip_variation', __( 'This zip file holds no style variation (.json) file.', 'windrose-livery' ) );
+		}
 		if ( 1 !== count( $candidates ) ) {
-			return new WP_Error(
-				'windrose_livery_zip_variation',
-				array() === $candidates
-					? __( 'This zip file holds no style variation (.json) file.', 'windrose-livery' )
-					/* translators: %s: list of file names. */
-					: sprintf( __( 'This zip file holds several style variations (%s): one per zip file.', 'windrose-livery' ), implode( ', ', array_map( 'sanitize_text_field', $candidates ) ) )
-			);
+			/* translators: %s: list of file names. */
+			$several = sprintf( __( 'This zip file holds several style variations (%s): one per zip file.', 'windrose-livery' ), implode( ', ', array_map( 'sanitize_text_field', $candidates ) ) );
+			return new WP_Error( 'windrose_livery_zip_variation', $several );
 		}
 		$file       = $candidates[0];
 		$this->base = '.' === dirname( $file ) ? '' : dirname( $file );

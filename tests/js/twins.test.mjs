@@ -21,7 +21,7 @@ const styles = JSON.parse(
 	)
 );
 
-test( 'twins are found by slug when their colour exists', () => {
+test( 'twins are found by slug when their color exists', () => {
 	const palette = [
 		{ slug: 'base', color: '#ffffff' },
 		{ slug: 'windrose-livery-dark-base', color: '#111111' },
@@ -68,7 +68,7 @@ test( 'every ready style gets twins in the other scheme that pass contrast', () 
 	}
 } );
 
-test( 'twins keep the transparency of their colour, and old twins are replaced', () => {
+test( 'twins keep the transparency of their color, and old twins are replaced', () => {
 	const ipsum = styles.find( ( s ) => 'ipsum' === s.slug );
 	const made = makeTwins( ipsum.settings, ipsum.styles ?? {} );
 	const lines = made.twins.find(

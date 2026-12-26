@@ -2,8 +2,8 @@
 /**
  * WCAG 2.2 contrast checks of a style variation made for Ipsum (Style Mermaid).
  *
- * The same rules as the design kit of the ready styles and as `src/mermaid/contrast.js`, which
- * shows them live; both read the shared fixtures in `tests/fixtures/contrast.json`.
+ * The ready styles were made to pass these rules. `src/mermaid/contrast.js` holds the same rules and shows them
+ * live; both read the shared fixtures in `tests/fixtures/contrast.json`.
  *
  * | Check          | Pair                                               | Minimum |
  * |----------------|----------------------------------------------------|---------|
@@ -21,7 +21,7 @@
  *
  * Colors with transparency are blended over what is under them. Values left unset fall back to Ipsum's own.
  *
- * A style with light or dark twins (`Schemes`) is checked twice: with its own colours, and with each colour replaced
+ * A style with light or dark twins (`Schemes`) is checked twice: with its own colors, and with each color replaced
  * by its twin, as the page shows it in the other scheme.
  *
  * @package Windrose\Livery
@@ -123,7 +123,7 @@ final class Contrast {
 	}
 
 	/**
-	 * Settings with each colour that has a twin replaced by its twin (the other scheme), or null without twins.
+	 * Settings with each color that has a twin replaced by its twin (the other scheme), or null without twins.
 	 *
 	 * @param array<mixed> $settings Settings.
 	 * @return array<mixed>|null
@@ -159,7 +159,7 @@ final class Contrast {
 	}
 
 	/**
-	 * Whether the own colours pass, and the twins (null without twins).
+	 * Whether the own colors pass, and the twins (null without twins).
 	 *
 	 * @param array<mixed> $settings Settings.
 	 * @param array<mixed> $styles   Styles.

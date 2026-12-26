@@ -545,11 +545,11 @@ function GradientsAndDuotone( { state, setSettings } ) {
  * Light and dark: the twins of the palette (the other scheme), made from the palette, then editable.
  *
  * @param {Object}                   props
- * @param {Object[]}                 props.twins      Twin colours.
+ * @param {Object[]}                 props.twins      Twin colors.
  * @param {?Object[]}                props.twinChecks Their contrast checks.
  * @param {string}                   props.twinScheme Their scheme.
  * @param {string}                   props.own        The palette's own scheme.
- * @param {(value: unknown) => void} props.setColor   Changes a colour.
+ * @param {(value: unknown) => void} props.setColor   Changes a color.
  * @param {(value: unknown) => void} props.onAdd      Calculates them (again).
  * @param {(value: unknown) => void} props.onRemove   Removes them.
  * @param {(value: unknown) => void} props.onFix      Fixes a check.

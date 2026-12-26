@@ -1,16 +1,16 @@
 <?php
 /**
- * Light and dark (Livery 0.4): a style's other palette as "twin" colours in its own palette.
+ * Light and dark (Livery 0.4): a style's other palette as "twin" colors in its own palette.
  *
- * For each colour of the style (`base`…), a twin with the slug `windrose-livery-dark-<slug>` (or
- * `windrose-livery-light-<slug>` for a dark style) and a name such as "Dark: Background", edited like any colour in
- * Styles, Colors, Palette (core keeps a colour's slug when it is renamed), saved, exported and applied with the
- * style. The style's own colours are the default; the twins show when the visitor picks the other scheme with the
+ * For each color of the style (`base`…), a twin with the slug `windrose-livery-dark-<slug>` (or
+ * `windrose-livery-light-<slug>` for a dark style) and a name such as "Dark: Background", edited like any color in
+ * Styles, Colors, Palette (core keeps a color's slug when it is renamed), saved, exported and applied with the
+ * style. The style's own colors are the default; the twins show when the visitor picks the other scheme with the
  * switch block, or, when the site follows the browser preference, when the browser prefers it.
  *
- * On the page: `:root[data-windrose-livery-scheme="dark"]` points each colour's variable at its twin's
+ * On the page: `:root[data-windrose-livery-scheme="dark"]` points each color's variable at its twin's
  * (`--wp--preset--color--base: var(--wp--preset--color--windrose-livery-dark-base)`), so everything that uses
- * the palette follows, gradients built on it too; hand-typed colours, duotone and images stay. A tiny script in the
+ * the palette follows, gradients built on it too; hand-typed colors, duotone and images stay. A tiny script in the
  * head applies the visitor's choice (browser storage `windrose-livery-scheme`, no cookie, nothing sent) before the
  * page shows: it stays an inline classic script, as it must run before the first paint (a script module runs after
  * the page is parsed). With "Follow the browser preference" the same rules sit in a `prefers-color-scheme` query,
@@ -102,10 +102,10 @@ final class Schemes {
 	}
 
 	/**
-	 * The twins of a palette (a plain list of colours): the other scheme and, for each colour that has a twin, the
+	 * The twins of a palette (a plain list of colors): the other scheme and, for each color that has a twin, the
 	 * twin's slug.
 	 *
-	 * @param array $palette Colours (slug, color, name).
+	 * @param array $palette Colors (slug, color, name).
 	 * @phpstan-param list<array{slug: string, color: string, name?: string}> $palette
 	 * @return array{scheme: string, map: array<string, string>}
 	 */
@@ -359,7 +359,7 @@ final class Schemes {
 		$text       = $show
 			? '<span class="windrose-livery-switch__label">' . esc_html( $label ) . '</span>'
 			: '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
-		// The same for every switch on the page: the site's scheme, and its own colours until a script says otherwise.
+		// The same for every switch on the page: the site's scheme, and its own colors until a script says otherwise.
 		wp_interactivity_config(
 			self::STORE,
 			array(

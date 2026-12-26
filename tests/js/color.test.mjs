@@ -48,7 +48,7 @@ test( 'fixContrast reaches the minimum and keeps the hue', () => {
 	assert.ok( ratio( light, '#101820' ) >= 4.5 );
 } );
 
-test( 'accent filter: similar hues, greys with greys', () => {
+test( 'accent filter: similar hues, grays with grays', () => {
 	assert.ok( accentNear( '#b02a1e', '#d03020' ) );
 	assert.ok( ! accentNear( '#b02a1e', '#3355ff' ) );
 	assert.ok( accentNear( '#555555', '#777777' ) );

@@ -82,9 +82,6 @@ abstract class Livery_TestCase extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Activates a theme on a site.
-	 */
-	/**
 	 * The main site's Font Library folder (WordPress's own uploads folder, whatever its name).
 	 *
 	 * @return array{path: string, url: string}

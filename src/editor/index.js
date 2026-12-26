@@ -170,11 +170,11 @@ function SaveDialog( { onClose } ) {
 					<p>
 						{ data.network && 0 === scope
 							? __(
-									'This site’s saved styles (colours, fonts, sizes, block styles) become a stored variation, offered on every site of the network that uses the theme you choose.',
+									'This site’s saved styles (colors, fonts, sizes, block styles) become a stored variation, offered on every site of the network that uses the theme you choose.',
 									'windrose-livery'
 								)
 							: __(
-									'This site’s saved styles (colours, fonts, sizes, block styles) become a stored variation.',
+									'This site’s saved styles (colors, fonts, sizes, block styles) become a stored variation.',
 									'windrose-livery'
 								) }
 					</p>

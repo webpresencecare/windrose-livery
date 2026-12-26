@@ -56,7 +56,7 @@ test( 'a pair without a size is sent at 100%', () => {
 	assert.deepEqual( sent.text, { source: 'remote', key: 'k2', generic: 'sans-serif' } );
 } );
 
-test( 'ready styles name only Ipsum font sizes (a rename in Ipsum needs the design kit and Style Mermaid)', () => {
+test( 'ready styles name only Ipsum font sizes (a rename in Ipsum means new ready styles and a change here)', () => {
 	const ipsum = IPSUM_FONT_SIZES.map( ( size ) => size.slug );
 	for ( const style of styles ) {
 		for ( const size of style.settings?.typography?.fontSizes ?? [] ) {

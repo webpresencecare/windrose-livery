@@ -1,6 +1,6 @@
 <?php
 /**
- * Style Mermaid: makes a style variation for Ipsum from fonts, colors, typography, layout and buttons, with a preview.
+ * Style Mermaid: makes a style variation for Ipsum from fonts, colors, typography, layout and block looks, with a preview.
  *
  * Two places, one app (`src/mermaid`):
  *

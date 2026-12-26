@@ -111,7 +111,7 @@ export function StartStep( { catalog, state, onPick } ) {
 		<div>
 			<p>
 				{ __(
-					'Start from a ready style, then change its fonts, colors, typography, layout and buttons. The preview shows each change.',
+					'Start from a ready style, then change its fonts, colors, typography, layout and blocks. The preview shows each change.',
 					'windrose-livery'
 				) }
 			</p>

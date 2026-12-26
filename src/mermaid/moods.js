@@ -1,6 +1,6 @@
 /**
  * Style Mermaid: five moods from one accent color, computed in OKLCH (same hue, lightness and chroma chosen per role),
- * each filling Ipsum's six colors by role. Every mood is adjusted until the kit's contrast rules pass: text on Base
+ * each filling Ipsum's six colors by role. Every mood is adjusted until the contrast rules pass: text on Base
  * and on Surface 4.5:1, Strong Contrast as hover 4.5:1, the accent as text 4.5:1 (which is also Base on the accent,
  * for Accent sections and Bold's accent buttons).
  */

@@ -4,7 +4,7 @@
 	"name": "windrose/style-mermaid",
 	"title": "Style Mermaid",
 	"category": "design",
-	"description": "Lets visitors make a style variation for the Ipsum theme (fonts, colors, typography, layout, buttons) and download it as a Windrose Livery package.",
+	"description": "Lets visitors make a style variation for the Ipsum theme (fonts, colors, typography, layout, blocks) and download it as a Windrose Livery package.",
 	"keywords": [ "style", "variation", "theme", "fonts", "colors" ],
 	"textdomain": "windrose-livery",
 	"supports": {

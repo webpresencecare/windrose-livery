@@ -14,8 +14,8 @@ import { applyBlocks } from './blocks.js';
 export const FONT_PREFIX = 'var:preset|font-family|';
 
 /**
- * Blocks Ipsum sets in Manrope ("labels": menus, dates, buttons, pagination...); Style Mermaid sets them all to the
- * labels font. From the design kit (reference/manrope-spots.md).
+ * Blocks Ipsum sets in Manrope ("labels": menus, dates, pagination...); Style Mermaid sets them all to the labels
+ * font, and buttons with them (`setBlockFonts()`). The titles Ipsum also sets in Manrope are in HEADING_BLOCKS below.
  */
 export const LABEL_BLOCKS = [
 	'core/accordion-heading',

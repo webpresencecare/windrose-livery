@@ -133,7 +133,7 @@ export function ImportModal( { themes, onClose, onDone } ) {
 							{
 								value: '',
 								label: __(
-									'Guess from its color names',
+									'Guess from the names of its colors, fonts and sizes',
 									'windrose-livery'
 								),
 							},
