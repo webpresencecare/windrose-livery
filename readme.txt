@@ -4,7 +4,7 @@ Tags: style variations, block themes, site editor, fonts, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.9.12
+Stable tag: 0.9.13
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes the stored variations (shared and sites' own), each site's record of the variation it uses, each site's Style Mermaid switches and light and dark options, the network switch, the fonts Style Mermaid downloaded (`uploads/windrose-livery/cache/`) and the installed font packs (`uploads/windrose-livery/packs/`). Fonts in the Font Library stay, as ordinary installed fonts: sites that applied a variation load them from there. Twin colors stay in sites' styles as plain colors.
 
 == Changelog ==
+
+= 0.9.13 =
+* French translation (fr_FR): every text of the plugin, in the release zip. No change in behavior.
 
 = 0.9.12 =
 * Style Mermaid: three texts that still said "buttons" for the Blocks step now say "blocks"; the import dialog says that the theme is guessed from the names of a style's colors, fonts and sizes; the text of the public Style Mermaid switch names all three limits for visitors (20 downloads, 20 new fonts and 600 previews an hour).
