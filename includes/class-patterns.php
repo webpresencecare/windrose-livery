@@ -103,7 +103,7 @@ final class Patterns {
 	 */
 	public static function routes(): void {
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/patterns',
 			array(
 				'methods'             => WP_REST_Server::READABLE,

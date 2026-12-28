@@ -188,7 +188,7 @@ final class Applier {
 				'applied'    => $applied,
 				// The pattern browser renders and lists patterns on the site itself (0.6).
 				'render'     => Patterns::render_url(),
-				'rest'       => get_rest_url( null, Rest::NAMESPACE . '/patterns' ),
+				'rest'       => get_rest_url( null, Rest::REST_NAMESPACE . '/patterns' ),
 			);
 			if ( $switch ) {
 				restore_current_blog();

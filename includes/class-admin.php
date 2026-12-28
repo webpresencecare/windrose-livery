@@ -141,7 +141,7 @@ final class Admin {
 			self::HANDLE,
 			'window.windroseLivery = ' . wp_json_encode(
 				array(
-					'root'       => '/' . Rest::NAMESPACE,
+					'root'       => '/' . Rest::REST_NAMESPACE,
 					'network'    => is_multisite() && 0 === $scope,
 					'multisite'  => is_multisite(),
 					'scope'      => $scope,

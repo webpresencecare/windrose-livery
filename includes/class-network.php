@@ -64,7 +64,7 @@ final class Network {
 		}
 		$permission = static fn(): bool => current_user_can( 'manage_network_themes' );
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/network',
 			array(
 				array(

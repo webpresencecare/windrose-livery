@@ -164,7 +164,7 @@ final class Mermaid {
 	public static function config( string $mode ): array {
 		return array(
 			'mode'           => $mode,
-			'root'           => '/' . Rest::NAMESPACE,
+			'root'           => '/' . Rest::REST_NAMESPACE,
 			'download'       => admin_url( 'admin-post.php?action=' . self::ACTION ),
 			// Managers install fonts in the Font Library instead: never the fetch form on Livery's screen.
 			'remote'         => 'admin' === $mode ? false : self::can_fetch(),
@@ -186,7 +186,7 @@ final class Mermaid {
 					'stylesheet' => get_stylesheet(),
 					'template'   => get_template(),
 					'render'     => Patterns::render_url(),
-					'rest'       => get_rest_url( null, Rest::NAMESPACE . '/patterns' ),
+					'rest'       => get_rest_url( null, Rest::REST_NAMESPACE . '/patterns' ),
 				),
 			),
 		);
@@ -238,7 +238,7 @@ final class Mermaid {
 			),
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/catalog',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -247,7 +247,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/preview',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -257,7 +257,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/font',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -292,7 +292,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/save',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -315,7 +315,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/packs',
 			array(
 				array(
@@ -331,7 +331,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/packs/(?P<script>[a-z-]{2,40})',
 			array(
 				array(
@@ -347,7 +347,7 @@ final class Mermaid {
 			)
 		);
 		register_rest_route(
-			Rest::NAMESPACE,
+			Rest::REST_NAMESPACE,
 			'/mermaid/settings',
 			array(
 				array(

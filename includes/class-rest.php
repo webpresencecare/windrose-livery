@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Rest {
 
-	public const NAMESPACE = 'windrose-livery/v1';
+	public const REST_NAMESPACE = 'windrose-livery/v1';
 
 	/**
 	 * Hooks the routes.
@@ -68,7 +68,7 @@ final class Rest {
 	 * @return mixed
 	 */
 	public static function pick_scope( $result, $server, $request ) {
-		if ( $request instanceof WP_REST_Request && str_starts_with( $request->get_route(), '/' . self::NAMESPACE . '/' ) ) {
+		if ( $request instanceof WP_REST_Request && str_starts_with( $request->get_route(), '/' . self::REST_NAMESPACE . '/' ) ) {
 			$scope = $request->get_param( 'scope' );
 			Library::use_scope( is_numeric( $scope ) ? (int) $scope : 0 );
 		}
@@ -85,7 +85,7 @@ final class Rest {
 	 * @return mixed
 	 */
 	public static function reset_scope_after( $response, $handler, $request ) {
-		if ( $request instanceof WP_REST_Request && str_starts_with( $request->get_route(), '/' . self::NAMESPACE . '/' ) ) {
+		if ( $request instanceof WP_REST_Request && str_starts_with( $request->get_route(), '/' . self::REST_NAMESPACE . '/' ) ) {
 			Library::use_scope( 0 );
 		}
 		return $response;
@@ -117,7 +117,7 @@ final class Rest {
 			),
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/variations',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -126,7 +126,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/sites',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -135,7 +135,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/import',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -162,7 +162,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/from-site',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -193,7 +193,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/variations/(?P<id>\d+)/apply',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -210,7 +210,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/variations/(?P<id>\d+)',
 			array(
 				'methods'             => WP_REST_Server::DELETABLE,
@@ -221,7 +221,7 @@ final class Rest {
 		);
 		if ( is_multisite() ) {
 			register_rest_route(
-				self::NAMESPACE,
+				self::REST_NAMESPACE,
 				'/variations/(?P<id>\d+)/copy',
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
@@ -240,7 +240,7 @@ final class Rest {
 				)
 			);
 			register_rest_route(
-				self::NAMESPACE,
+				self::REST_NAMESPACE,
 				'/site-styles',
 				array(
 					'methods'             => WP_REST_Server::READABLE,

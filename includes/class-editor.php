@@ -88,7 +88,7 @@ final class Editor {
 			self::SCRIPT,
 			'window.windroseLivery = ' . wp_json_encode(
 				array(
-					'root'    => '/' . Rest::NAMESPACE,
+					'root'    => '/' . Rest::REST_NAMESPACE,
 					'network' => is_multisite(),
 					'siteId'  => get_current_blog_id(),
 					'themes'  => $theme,
